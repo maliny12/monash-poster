@@ -7,6 +7,7 @@
 #let monash-grey-3 = rgb("#E6E6E6") 
 #let monash-black  = rgb("#000000") 
 #let monash-blueberry = rgb("#121256")
+#let heritage-blue = rgb("#ABF5F9")
 
 // Font family
 #let font-head = ("Helvetica Neue Condensed", "Roboto Condensed", "Arial Narrow", "Roboto", "Arial")
@@ -177,6 +178,76 @@
     #text(fill: black, weight: "bold")[#it.supplement #context it.counter.display(it.numbering).]
     #it.body
   ])
+
+  // Header: full width Monash banner
+  pad(x: -px(150), top: -px(150), block(
+    width: 100%,
+    height: header-height,
+    fill: monash-blue,
+    clip: true,
+    below: gap, {
+      if banner != none {
+        place(top + left, image(banner, width: 100%, height: 100%, fit: "cover"))
+      }
+
+      pad(x: px(150), top: px(120), bottom: px(100), grid(
+        columns: (1fr, px(640)),
+        column-gutter: px(80),
+        {
+          set text(fill: white)
+          // faculty
+          if kicker != none {
+            text(font: font-head, weight: "bold", size: px(40), tracking: 0.04em, fill: heritage-blue, upper(kicker))
+            v(px(30))
+          }
+
+          if title != none {
+            block(below: px(30), {
+              set par(leading: 0.12em)
+              text(font: font-head, weight: "black", size: px(164), upper(title))
+            })
+          }
+
+          if authors.len() > 0{
+            let affs = ()
+            for a in authors {
+              for f in a.at("affiliations", default:  ()){
+                if f not in affs {affs.push(f)}
+              }
+            }
+            // List authors and their corresponding affiliations 
+            let names = authors.map(a => {
+              let idx = a.at("affiliations", default: ()).map(f => str(affs.position(x => x == f) + 1))
+              [#a.name#if idx.len() > 0 { super(idx.join(",")) }]
+            }).join(", ")
+
+            let aff-line = affs.enumerate().map(((i, f)) => [#super(str(i + 1))#f]).join(h(1em))
+            let lbl(t) = text(font: font-head, weight: "bold", size: px(36), tracking: 0.04em, fill: heritage-blue, upper(t))
+
+            set text(size: px(40))
+            set par(leading: 0.5em)
+            grid(
+              columns: (1fr, 1fr),
+              column-gutter: px(80),
+              [#lbl[Authors] \ #names]
+              if affs.len() > 0 { [#lbl[Affiliations] \ #aff-line] },
+            )
+          }
+        },
+
+        align(right + top, if logo != none {
+          image(logo, height: px(220), fit: "contain")
+        } else {
+          rect( 
+            width: px(640), height: px(220),
+            fill: white.transparentize(88%),
+            stroke: (paint: heritage-blue, thickness: px(3), dash: "dashed"),
+            align(center + horizon, text(size: px(32), fill: white)[Monash logo (reverse)]),
+          )
+        }), 
+      ))
+     },
+    ))
 
 
 
