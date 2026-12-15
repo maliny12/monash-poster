@@ -2,7 +2,8 @@
 // Colour palette 
 #let monash-blue   = rgb("#1969AA")
 #let monash-orange = rgb("#C14b14")
-#let dark-grey     = rgb("#646464")
+#let monash-grey-1     = rgb("#5A5A5A")
+#let monash-grey-2 = rgb("#969696")
 #let light-grey    = rgb("#e7e7e7")
 #let monash-grey-3 = rgb("#E6E6E6") 
 #let monash-black  = rgb("#000000") 
@@ -15,6 +16,7 @@
 
 // Card + Shadow ------------------------------------------------
 #let px(n) = n * 0.75pt
+#let gap = px(110)
 #let shadow-offset = px(24)
 
 #let shadowed(body, shadow: monash-blueberry) = layout(size => {
@@ -119,6 +121,7 @@
 ) = {
   set page(
     paper: "a0",
+    columns: 1,
     fill: monash-grey-3,
     margin: (x: px(150), top: px(150), bottom: px(400)),
     footer-descent: px(110),
@@ -165,14 +168,15 @@
 
   //Tables and figures
   set table(
-    stroke: (x, y) => (bottom: if y == 0 { px(4) + black } else { px(2) + grey2 }),
+    stroke: (x, y) => (bottom: if y == 0 { px(4) + black } else { px(2) + monash-grey-2 }),
     inset: (x: px(14), y: px(18)),
     align: (x, y) => if x == 0 { left } else { right },
   )
   show table: set text(size: px(34))
   show table.cell.where(y: 0): set text(font: font-head, weight: "bold", size: px(30))
   show figure: set block(breakable: false)
-  show figure.caption: it => align(left, text(size: px(28), fill: grey1)[
+  show figure.caption: it => align(left, text(size: px(28),
+   fill: monash-grey-1)[
     #text(fill: black, weight: "bold")[#it.supplement #context it.counter.display(it.numbering).]
     #it.body
   ])

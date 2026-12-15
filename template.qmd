@@ -3,25 +3,23 @@ title: "Conference Poster Sample"
 author:
   - name: "Maliny Po"
     affiliations: 
-    - "Department of Econometrics and Business Statistics, Monash University"
+    - name: "Department of Econometrics and Business Statistics, Monash University"
   - name: "Elio Campble"
-    affiliations: "Monash University"
-poster-logo: _extensions/monash-poster/monash-university-stacked-blue.jpg
-banner: _extensions/monash-poster/angular-layers-blue-banner.jpg
-format:
-  monash-poster-typst: 
-    poster-header: blue
-    poster-footer: 
+    affiliations:
+    - name:  "Monash University"
+  - name: "Di Cook"
+    affiliations: 
+    - name: "Monash University"
+poster-logo: monash-university-stacked-blue.jpg
+banner: angular-layers-blue-banner.jpg
+feature: 
+  image: images/residual.png
+poster-references:
+  - "XYZ authors, (Year). Title. *Journal*, 000-000"
+  - "XYZ authors, (Year). Title. *Journal*, 000-000"
+contact: "xyz@monash.edu"
+format: monash-poster-typst
 ---
-
-
-::: {.by-column}
-
-::: {.column width=100% border-width="0"}
-![](images/residual.png)
-:::
-
-:::
 
 # Data
 
@@ -36,7 +34,7 @@ The residual plots vary in the distribution of the predictor ($x$) and the shape
 
 Each residual plot was given to the LLM in two forms: (v1) the residual plot alone and (v2) the residual plot embedded in a lineup of null plots. We used **plotnarrate** to generate alt-text for each input. We analysed two-word n-grams to identify common phrases and built a feature dictionary to extract nine features, their stated strength, and negations where applicable.
 
----
+
 
 # Analysis
 
@@ -70,7 +68,7 @@ With residual plots alone, the LLM identifies polynomial patterns only at strong
 
 ![Predicted detection probabilities from the mixed-effects model: detection ~ effect_size + input_type + (1 | image).](images/poly_detection.png)
 
----
+
 
 # 
 

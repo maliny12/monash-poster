@@ -1,23 +1,9 @@
-
-// Typst custom formats typically consist of a 'typst-template.typ' (which is
-// the source code for a typst template) and a 'typst-show.typ' which calls the
-// template's function (forwarding Pandoc metadata values as required)
-//
-// This is an example 'typst-show.typ' file (based on the default template  
-// that ships with Quarto). It calls the typst function named 'article' which 
-// is defined in the 'typst-template.typ' file. 
-//
-// If you are creating or packaging a custom typst template you will likely
-// want to replace this file and 'typst-template.typ' entirely. You can find
-// documentation on creating typst templates here and some examples here:
-//   - https://typst.app/docs/tutorial/making-a-template/
-//   - https://github.com/typst/templates
 #show: doc => monash-poster(
 $if(title)$
   title: [$title$],
 $endif$
-$if(subtitle)$
-  subtitle: [$subtitle$],
+$if(kicker)$
+  kicker: [$kicker$],
 $endif$
 $if(by-author)$
   authors: (
@@ -30,66 +16,35 @@ $endif$
 $endfor$
     ),
 $endif$
-$if(date)$
-  date: [$date$],
+$if(poster-logo)$
+  logo: "$poster-logo$",
 $endif$
-$if(lang)$
-  lang: "$lang$",
+$if(banner)$
+  banner: "$banner$",
 $endif$
-$if(region)$
-  region: "$region$",
+$if(header-height)$
+  header-height: $header-height$,
 $endif$
-$if(abstract)$
-  abstract: [$abstract$],
-  abstract-title: "$labels.abstract$",
+$if(feature.image)$
+  feature-image: "$feature.image$",
 $endif$
-$if(margin)$
-  margin: ($for(margin/pairs)$$margin.key$: $margin.value$,$endfor$),
+$if(feature.height)$
+  feature-height: $feature.height$,
 $endif$
-$if(papersize)$
-  paper: "$papersize$",
+$if(feature.caption)$
+  feature-caption: [$feature.caption$],
 $endif$
-$if(mainfont)$
-  font: ("$mainfont$",),
-$elseif(brand.typography.base.family)$
-  font: $brand.typography.base.family$,
+$if(poster-references)$
+  references: ($for(poster-references)$[$poster-references$],$endfor$),
 $endif$
-$if(fontsize)$
-  fontsize: $fontsize$,
-$elseif(brand.typography.base.size)$
-  fontsize: $brand.typography.base.size$,
+$if(contact)$
+  contact: [$contact$],
 $endif$
-$if(title)$
-$if(brand.typography.headings.family)$
-  heading-family: $brand.typography.headings.family$,
+ $if(poster-columns)$
+  cols: $poster-columns$,
 $endif$
-$if(brand.typography.headings.weight)$
-  heading-weight: $brand.typography.headings.weight$,
+$if(section-level)$
+  section-level: $section-level$,
 $endif$
-$if(brand.typography.headings.style)$
-  heading-style: "$brand.typography.headings.style$",
-$endif$
-$if(brand.typography.headings.color)$
-  heading-color: $brand.typography.headings.color$,
-$endif$
-$if(brand.typography.headings.line-height)$
-  heading-line-height: $brand.typography.headings.line-height$,
-$endif$
-$endif$
-$if(section-numbering)$
-  sectionnumbering: "$section-numbering$",
-$endif$
-  pagenumbering: $if(page-numbering)$"$page-numbering$"$else$none$endif$,
-$if(toc)$
-  toc: $toc$,
-$endif$
-$if(toc-title)$
-  toc_title: [$toc-title$],
-$endif$
-$if(toc-indent)$
-  toc_indent: $toc-indent$,
-$endif$
-  toc_depth: $toc-depth$,
-  cols: $if(columns)$$columns$$else$1$endif$,
   doc,
 )
