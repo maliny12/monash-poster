@@ -80,8 +80,14 @@
       } else {
         items.push((kind: "break"))
       }
+    } else if in-card {
+      parts.push(c)
+    } else {
+      pre.push(c)
     }
   }
+
+  
 }
 
 
