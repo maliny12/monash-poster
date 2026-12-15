@@ -1,38 +1,10 @@
-title: Monash-poster
+title: Monash Poster Template
 author: Maliny Po
 version: 1.0.0
-quarto-required: ">=1.10.0"
+quarto-required: ">=1.4.0"
 contributes:
   formats:
     typst:
-      poster-size: a1
-      poter-landscape: false
-      poster-header: blue
-      font-size: 28pt
-      poster-gutter: 0.5cm
-      layout-direction: by-column
-      box-defaults:
-        background: white
-        color: monash-black
-        border-width: 3pt
-        border-color: monash-blue
-        border-radius: 5pt
-        padding: 0.8em
-        title-background: monash-blue
-        title-color: white
-        title-padding: 0.5em
-        title-font-size: 1.3em
-        title-weight: bold
-      echo: false
-      warning: false
-      message: false
-
-      filters:
-        - typst-columns.lua
-      format-resources:
-        - monash-university-stacked-blue.jpg
-        - monash-university-stacked-reverse-keyline-shield.jpg
       template-partials:
         - typst-template.typ
         - typst-show.typ
-

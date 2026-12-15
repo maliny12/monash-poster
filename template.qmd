@@ -12,8 +12,10 @@ author:
     - name: "Monash University"
 poster-logo: monash-university-stacked-blue.jpg
 banner: angular-layers-blue-banner.jpg
-feature: 
-  image: images/residual.png
+feature:
+  height: 480pt
+  image: images/residual.png 
+poster-font-size: 26pt
 poster-references:
   - "XYZ authors, (Year). Title. *Journal*, 000-000"
   - "XYZ authors, (Year). Title. *Journal*, 000-000"
@@ -23,18 +25,20 @@ format: monash-poster-typst
 
 # Data
 
-![Examples of residual plots used in the experiment.](images/grid.png){width=100%}
+![Examples of residual plots used in the experiment.](images/grid.png){width=75%}
 
 The residual plots vary in the distribution of the predictor ($x$) and the shape of the polynomial pattern. Each plot is assigned an effect size, estimated as $\frac{\sqrt{n}}{\sigma}$, which measures the visibility of the pattern.
 
 
 # Methods
 
-![Different features extracted from the alt-text](images/features.png){width=100%}
+![Different features extracted from the alt-text](images/features.png){width=75%}
 
 Each residual plot was given to the LLM in two forms: (v1) the residual plot alone and (v2) the residual plot embedded in a lineup of null plots. We used **plotnarrate** to generate alt-text for each input. We analysed two-word n-grams to identify common phrases and built a feature dictionary to extract nine features, their stated strength, and negations where applicable.
 
-
+```{=typst}
+#colbreak()
+```
 
 # Analysis
 
@@ -44,7 +48,7 @@ Each residual plot was given to the LLM in two forms: (v1) the residual plot alo
 
 ```{=typst}
 #[
-#set text(size: 9pt)
+#set text(size: 19pt)
 ```
 
 $$
@@ -59,26 +63,6 @@ $$
 ]
 ```
 
-
-## Results
-
-![Visual signal strength by feature and input type.](images/vss_strength_comparison.png)
-
-With residual plots alone, the LLM identifies polynomial patterns only at strong signal levels. With both residual and lineup plots, it identifies patterns across weak, moderate, and strong signal levels. For other features, the stated strength shows little relationship with effect size. The LLM sometimes describes randomness despite large effect sizes or reports heteroscedasticity when it is absent, suggesting that it identifies patterns that are not present.
-
-![Predicted detection probabilities from the mixed-effects model: detection ~ effect_size + input_type + (1 | image).](images/poly_detection.png)
-
-
-
-# 
-
-The mixed-effects model indicates that the LLM detects polynomial patterns more effectively when given both the residual plot and lineup plots. For both input types, detection improves as visual signal strength increases.
-
-::: {.highlight-box}
-**Main finding:** Null plots help the LLM assess polynomial signal strength but do not prevent it from describing patterns that are not present.
-:::
-
-
 # Discussion
 
 - The results suggest that null plots provide a comparative context for detecting polynomial patterns.
@@ -90,6 +74,27 @@ The mixed-effects model indicates that the LLM detects polynomial patterns more 
 ::: {.soft-box}
 **Take-home message.** Further work is needed to improve LLMs’ ability to automatically describe plot structures.
 
+:::
+
+```{=typst}
+#colbreak()
+```
+
+# Results
+
+![Visual signal strength by feature and input type.](images/vss_strength_comparison.png){width=65%}
+
+With residual plots alone, the LLM identifies polynomial patterns only at strong signal levels. With both residual and lineup plots, it identifies patterns across weak, moderate, and strong signal levels. For other features, the stated strength shows little relationship with effect size. The LLM sometimes describes randomness despite large effect sizes or reports heteroscedasticity when it is absent, suggesting that it identifies patterns that are not present.
+
+![Predicted detection probabilities from the mixed-effects model: detection ~ effect_size + input_type + (1 | image).](images/poly_detection.png){width=65%}
+
+
+
+
+The mixed-effects model indicates that the LLM detects polynomial patterns more effectively when given both the residual plot and lineup plots. For both input types, detection improves as visual signal strength increases.
+
+::: {.highlight-box}
+**Main finding:** Null plots help the LLM assess polynomial signal strength but do not prevent it from describing patterns that are not present.
 :::
 
 # Future Directions

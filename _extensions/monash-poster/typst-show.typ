@@ -9,9 +9,9 @@ $if(by-author)$
   authors: (
 $for(by-author)$
 $if(it.name.literal)$
-    ( name: [$it.name.literal$],
-      affiliation: [$for(it.affiliations)$$it.name$$sep$, $endfor$],
-      email: [$it.email$] ),
+      ( name: [$it.name.literal$],
+      affiliations: ($for(it.affiliations)$[$it.name$],$endfor$),
+    ),
 $endif$
 $endfor$
     ),
@@ -42,6 +42,9 @@ $if(contact)$
 $endif$
  $if(poster-columns)$
   cols: $poster-columns$,
+$endif$
+$if(poster-font-size)$
+  font-size: $poster-font-size$,
 $endif$
 $if(section-level)$
   section-level: $section-level$,

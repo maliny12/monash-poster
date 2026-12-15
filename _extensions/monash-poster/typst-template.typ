@@ -117,6 +117,7 @@
   contact: none,
   cols: 3,
   section-level: 1,
+  font-size: px(38),
   doc,
 ) = {
   set page(
@@ -147,12 +148,13 @@
   )
 
   // Spacing and font
-  set text(font: font-body, size: px(38), fill: black, lang: "en", region: "au")
+  set text(font: font-body, size: font-size, fill: black, lang: "en", region: "au")
   set par(leading: 0.72em, spacing: 0.9em, justify: false) // space between lines
   set block(spacing: px(30))
 
   // Headings 
   show heading.where(level: 1): set text(font: font-head, weight: "black", size: px(84), fill: monash-blue)
+  show heading: set par(leading: 0.15em)
   show heading.where(level: 1): it => block(above: 0pt, below: px(30), upper(it.body))
   show heading.where(level: 2): set text(font: font-head, weight: "bold", size: px(34), fill: monash-blue, tracking: 0.04em)
   show heading.where(level: 2): it => block(above: px(36), below: px(12), upper(it.body))
