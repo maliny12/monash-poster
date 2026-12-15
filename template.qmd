@@ -1,13 +1,13 @@
 ---
 title: "Conference Poster Sample"
-subtitle: "A Monash Poster template for Quarto"
 author:
   - name: "Maliny Po"
     affiliations: 
     - "Department of Econometrics and Business Statistics, Monash University"
   - name: "Elio Campble"
     affiliations: "Monash University"
-
+poster-logo: _extensions/monash-poster/monash-university-stacked-blue.jpg
+banner: _extensions/monash-poster/angular-layers-blue-banner.jpg
 format:
   monash-poster-typst: 
     poster-header: blue

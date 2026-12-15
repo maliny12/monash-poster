@@ -17,18 +17,19 @@
 #let shadow-offset = px(24)
 
 #let shadowed(body, shadow: monash-blueberry) = layout(size => {
-  let b = block(width: size.width, body)
+  let w = size.width - shadow-offset
+  let b = block(width: w, body)
   let m = measure(b)
-  block(width: size.width, height: m.height, above: 0pt, below: 0pt, breakable: false, {
+  block(width: size.width, height: m.height + shadow-offset, above: 0pt, below: 0pt, breakable: false, {
     // draw two rects, the shadow is moved 24px to the right and down
-    place(top + left, dx: shadow-offset,
+    place(top + left, dx: shadow-offset, dy: shadow-offset,
       rect(width: m.width, height: m.height, fill: shadow))
     place(top + left, b)
   })
 })
 
 #let card(body, highlight: false) = shadowed(
-  block( width = 100%,
+  block( width : 100%,
   stroke: if highlight {none} else {px(5) + monash-blue}, 
   fill: if highlight {monash-blue} else { white },
   inset: px(60),
@@ -48,7 +49,7 @@
 )
 
 // Split content into cards ----------------------------------------
-#let space-func = [].func() // check for linebreaks  and whitespaces
+#let space-func = [ ].func() // check for linebreaks  and whitespaces
 #let is-blank(c) = c.func() == space-func or c.func() == parbreak or c.func() == linebreak
 
 #let sectionize(body, level: 1) = {
@@ -79,8 +80,10 @@
         parts = (c,)
         h1 = c.has("label") and str(c.label).starts-with("highlight")
       } else {
-        items.push((kind: "break"))
+        items.push((kind: "break",))
       }
+      
+    } else if in-card {
       parts.push(c)
     } else {
       pre.push(c)
@@ -94,5 +97,9 @@
   }
   items
 }
+
+// Poster
+
+
 
 
