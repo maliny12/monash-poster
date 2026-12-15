@@ -16,7 +16,7 @@
 
 // Card + Shadow ------------------------------------------------
 #let px(n) = n * 0.75pt
-#let gap = px(110)
+#let gap = px(50)
 #let shadow-offset = px(24)
 
 #let shadowed(body, shadow: monash-blueberry) = layout(size => {
@@ -124,7 +124,7 @@
     paper: "a0",
     columns: 1,
     fill: monash-grey-3,
-    margin: (x: px(150), top: px(150), bottom: px(400)),
+    margin: (x: px(150), top: px(150), bottom: px(300)),
     footer-descent: px(110),
     footer: {
       set text(size: px(28), fill: black)
