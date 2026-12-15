@@ -1,7 +1,17 @@
 ---
-title: Untitled
+title: "Academic Poster Sample"
+subtitle: "A Monash Poster template for Quarto"
+author:
+  - name: "Maliny Po"
+    affiliations: 
+    - "Department of Econometrics and Business Statistics, Monash University"
+  - name: "Elio Campble"
+    affiliations: "Monash University"
+
 format:
-  monash-poster-typst: default
+  monash-poster-typst: 
+    poster-header: blue
+    poster-footer: 
 ---
 
 ## Introduction
