@@ -99,7 +99,52 @@
 }
 
 // Poster
-
+#let monash-poster(
+  title: none, 
+  kicker:none,
+  authors: (),
+  logo:none,
+  banner:none,
+  header-height: px(807),
+  feature-image: none,
+  feature-height: px(1050),
+  feature-left:none,
+  feature-right: none,
+  feature-badge: none,
+  feature-caption: none,
+  references: (),
+  contact: none,
+  cols: 3,
+  section-level: 1,
+  doc,
+) = {
+  set page(
+    paper: "a0",
+    fill: monash-grey-3,
+    margin: (x: px(150), top: px(150), bottom: px(400)),
+    footer-descent: px(110),
+    footer: {
+      set text(size: px(28), fill: black)
+      set par(leading: 0.5em)
+      line(length: 100%, stroke: px(6) + monash-blue)
+      v(px(24))
+      let lbl(t) = text(font: font-head, weight: "bold", size: px(30), fill: monash-blue, upper(t))
+      grid(
+        columns: (2fr, 1fr),
+        column-gutter: gap,
+        if references.len() > 0 {
+          lbl[References]
+          linebreak()
+          references.enumerate().map(((i, r)) => [#(i + 1). #r]).join(h(1.5em))
+        },
+        {
+          if contact != none { lbl[Contact]; linebreak(); contact; linebreak() }
+          if cricos != none { text(fill: grey1, cricos) }
+        },
+      )
+    },
+  )
+}
 
 
 

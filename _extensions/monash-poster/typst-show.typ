@@ -12,7 +12,7 @@
 // documentation on creating typst templates here and some examples here:
 //   - https://typst.app/docs/tutorial/making-a-template/
 //   - https://github.com/typst/templates
-#show: doc => article(
+#show: doc => monash-poster(
 $if(title)$
   title: [$title$],
 $endif$

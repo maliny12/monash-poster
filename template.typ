@@ -309,31 +309,28 @@
 }
 
 // Poster
-
-#let article(
-  title: none,
-  kicker: none,                 // small line above the title
-  authors: (),                  // ((name: [..], affiliations: ([..], ..)), ..)
-  logo: none,                   // path to the reverse (white) Monash logo
-  banner: none,                 // path to the title-band backdrop image
+#let monash-poster(
+  title: none, 
+  kicker:none,
+  authors: (),
+  logo:none,
+  banner:none,
   header-height: px(807),
-  feature-image: none,          // path to the full-width feature figure
+  feature-image: none,
   feature-height: px(1050),
-  feature-left: none,           // (label: [..], value: [..])
-  feature-right: none,          // (label: [..], value: [..])
-  feature-badge: none,          // (value: [..], label: [..])
+  feature-left:none,
+  feature-right: none,
+  feature-badge: none,
   feature-caption: none,
-  references: (),               // ([..], [..])
+  references: (),
   contact: none,
-  cricos: [CRICOS Provider: Monash University 00008C],
   cols: 3,
   section-level: 1,
   doc,
 ) = {
-  // ----- page -----
   set page(
     paper: "a0",
-    fill: grey3,
+    fill: monash-grey-3,
     margin: (x: px(150), top: px(150), bottom: px(400)),
     footer-descent: px(110),
     footer: {
@@ -357,163 +354,8 @@
       )
     },
   )
-
-  // ----- type -----
-  set text(font: font-body, size: px(38), fill: black, lang: "en", region: "au")
-  set par(leading: 0.72em, spacing: 0.9em, justify: false)
-  set block(spacing: px(30))
-
-  show heading.where(level: 1): set text(font: font-head, weight: "black", size: px(84), fill: monash-blue)
-  show heading.where(level: 1): it => block(above: 0pt, below: px(30), upper(it.body))
-  show heading.where(level: 2): set text(font: font-head, weight: "bold", size: px(34), fill: monash-blue, tracking: 0.04em)
-  show heading.where(level: 2): it => block(above: px(36), below: px(12), upper(it.body))
-
-  set list(
-    marker: move(dy: -0.12em, square(size: px(18), fill: monash-blue)),
-    indent: 0pt,
-    body-indent: px(24),
-    spacing: px(28),
-  )
-  set enum(indent: 0pt, body-indent: px(20), spacing: px(24))
-
-  set table(
-    stroke: (x, y) => (bottom: if y == 0 { px(4) + black } else { px(2) + grey2 }),
-    inset: (x: px(14), y: px(18)),
-    align: (x, y) => if x == 0 { left } else { right },
-  )
-  show table: set text(size: px(34))
-  show table.cell.where(y: 0): set text(font: font-head, weight: "bold", size: px(30))
-
-  show figure: set block(breakable: false)
-  show figure.caption: it => align(left, text(size: px(28), fill: grey1)[
-    #text(fill: black, weight: "bold")[#it.supplement #context it.counter.display(it.numbering).]
-    #it.body
-  ])
-
-  // ----- title band (full bleed, banner behind) -----
-  pad(x: -px(150), top: -px(150), block(
-    width: 100%,
-    height: header-height,
-    fill: monash-blue,
-    clip: true,
-    below: gap,
-    {
-      if banner != none {
-        place(top + left, image(banner, width: 100%, height: 100%, fit: "cover"))
-      }
-      pad(x: px(150), top: px(120), bottom: px(100), grid(
-        columns: (1fr, px(640)),
-        column-gutter: px(80),
-        {
-          set text(fill: white)
-          if kicker != none {
-            text(font: font-head, weight: "bold", size: px(40), tracking: 0.04em, fill: heritage-blue, upper(kicker))
-            v(px(30))
-          }
-          if title != none {
-            block(below: px(30), {
-              set par(leading: 0.12em)
-              text(font: font-head, weight: "black", size: px(164), upper(title))
-            })
-          }
-          if authors.len() > 0 {
-            let affs = ()
-            for a in authors {
-              for f in a.at("affiliations", default: ()) {
-                if f not in affs { affs.push(f) }
-              }
-            }
-            let names = authors.map(a => {
-              let idx = a.at("affiliations", default: ()).map(f => str(affs.position(x => x == f) + 1))
-              [#a.name#if idx.len() > 0 { super(idx.join(",")) }]
-            }).join(", ")
-            let aff-line = affs.enumerate().map(((i, f)) => [#super(str(i + 1))#f]).join(h(1em))
-            let lbl(t) = text(font: font-head, weight: "bold", size: px(36), tracking: 0.04em, fill: heritage-blue, upper(t))
-            set text(size: px(40))
-            set par(leading: 0.5em)
-            grid(
-              columns: (1fr, 1fr),
-              column-gutter: px(80),
-              [#lbl[Authors] \ #names],
-              if affs.len() > 0 { [#lbl[Affiliations] \ #aff-line] },
-            )
-          }
-        },
-        align(right + top, if logo != none {
-          image(logo, height: px(220), fit: "contain")
-        } else {
-          rect(
-            width: px(640), height: px(220),
-            fill: white.transparentize(88%),
-            stroke: (paint: heritage-blue, thickness: px(3), dash: "dashed"),
-            align(center + horizon, text(size: px(32), fill: white)[Monash logo (reverse)]),
-          )
-        }),
-      ))
-    },
-  ))
-
-  // ----- full-width feature figure -----
-  if feature-image != none {
-    shadowed(block(
-      width: 100%,
-      height: feature-height,
-      stroke: px(5) + monash-blue,
-      clip: true,
-      {
-        place(top + left, image(feature-image, width: 100%, height: 100%, fit: "cover"))
-        if feature-left != none {
-          place(top + left, dx: px(150), dy: px(100), stat-card(feature-left, black))
-        }
-        if feature-right != none {
-          place(top + right, dx: -px(150), dy: px(100), stat-card(feature-right, monash-blue))
-        }
-        if feature-badge != none {
-          place(top + center, dy: px(455), {
-            place(top + left, dx: px(16), dy: px(16), circle(radius: px(210), fill: blueberry))
-            circle(
-              radius: px(210),
-              fill: monash-blue,
-              stroke: px(12) + white,
-              inset: 0pt,
-              align(center + horizon, {
-                set text(font: font-head, fill: white)
-                set par(leading: 0.2em)
-                text(size: px(130), weight: "black", feature-badge.value)
-                linebreak()
-                text(size: px(36), weight: "bold", tracking: 0.04em, upper(feature-badge.label))
-              }),
-            )
-          })
-        }
-        if feature-caption != none {
-          place(bottom + left, block(
-            width: 100%,
-            fill: black,
-            inset: (x: px(40), y: px(18)),
-            text(size: px(28), fill: white, feature-caption),
-          ))
-        }
-      },
-    ))
-    v(gap)
-  }
-
-  // ----- body: cards in columns -----
-  columns(cols, gutter: gap, {
-    for it in sectionize(doc, level: section-level) {
-      if it.kind == "break" {
-        colbreak()
-      } else if it.kind == "plain" {
-        it.content
-        v(gap, weak: true)
-      } else {
-        card(it.content, highlight: it.highlight)
-        v(gap, weak: true)
-      }
-    }
-  })
 }
+
 
 
 #set text(font: ("Arial", "Liberation Sans"))
@@ -542,7 +384,7 @@
 // documentation on creating typst templates here and some examples here:
 //   - https://typst.app/docs/tutorial/making-a-template/
 //   - https://github.com/typst/templates
-#show: doc => article(
+#show: doc => monash-poster(
   title: [Conference Poster Sample],
   authors: (
     ( name: [Maliny Po],
@@ -643,7 +485,7 @@
 })
 #__layout(
 (kind: "h", width: none, share: none, gutter: 0.5cm, children: (
-(kind: "box", width: 100%, share: none, style: (padding: 0.8em, border-color: monash-blue, border-radius: 5pt, color: monash-black, font-size: 1em, title-background: monash-blue, border-width: 0pt, background: white, title-color: white, title-font-size: 1.3em, title-padding: 0.5em, align: top + left, title-weight: "bold"), title: none, body: [
+(kind: "box", width: 100%, share: none, style: (background: white, padding: 0.8em, title-padding: 0.5em, color: monash-black, title-weight: "bold", align: top + left, title-font-size: 1.3em, border-radius: 5pt, title-color: white, font-size: 1em, border-width: 0pt, title-background: monash-blue, border-color: monash-blue), title: none, body: [
 #box(image("images/residual.png"))
 
 ]),
@@ -651,7 +493,7 @@
 height: auto)
 #__layout(
 (kind: "h", width: none, share: none, gutter: 0.5cm, children: (
-(kind: "box", width: none, share: none, style: (padding: 0.8em, border-color: monash-blue, border-radius: 5pt, color: monash-black, font-size: 1em, title-background: monash-blue, border-width: 3pt, background: white, title-color: white, title-font-size: 1.3em, title-padding: 0.5em, align: top + left, title-weight: "bold"), title: [
+(kind: "box", width: none, share: none, style: (background: white, padding: 0.8em, title-padding: 0.5em, color: monash-black, title-weight: "bold", align: top + left, title-font-size: 1.3em, border-radius: 5pt, title-color: white, font-size: 1em, border-width: 3pt, title-background: monash-blue, border-color: monash-blue), title: [
 Data
 ], body: [
 #figure([
@@ -669,7 +511,7 @@ supplement: "Figure",
 The residual plots vary in the distribution of the predictor ($x$) and the shape of the polynomial pattern. Each plot is assigned an effect size, estimated as $sqrt(n) / sigma$, which measures the visibility of the pattern.
 
 ]),
-(kind: "box", width: none, share: none, style: (padding: 0.8em, border-color: monash-blue, border-radius: 5pt, color: monash-black, font-size: 1em, title-background: monash-blue, border-width: 3pt, background: white, title-color: white, title-font-size: 1.3em, title-padding: 0.5em, align: top + left, title-weight: "bold"), title: [
+(kind: "box", width: none, share: none, style: (background: white, padding: 0.8em, title-padding: 0.5em, color: monash-black, title-weight: "bold", align: top + left, title-font-size: 1.3em, border-radius: 5pt, title-color: white, font-size: 1em, border-width: 3pt, title-background: monash-blue, border-color: monash-blue), title: [
 Methods
 ], body: [
 #figure([
@@ -691,7 +533,7 @@ Each residual plot was given to the LLM in two forms: (v1) the residual plot alo
 height: auto)
 #__layout(
 (kind: "h", width: none, share: none, gutter: 0.5cm, children: (
-(kind: "box", width: none, share: none, style: (padding: 0.8em, border-color: monash-blue, border-radius: 5pt, color: monash-black, font-size: 1em, title-background: monash-blue, border-width: 3pt, background: white, title-color: white, title-font-size: 1.3em, title-padding: 0.5em, align: top + left, title-weight: "bold"), title: [
+(kind: "box", width: none, share: none, style: (background: white, padding: 0.8em, title-padding: 0.5em, color: monash-black, title-weight: "bold", align: top + left, title-font-size: 1.3em, border-radius: 5pt, title-color: white, font-size: 1em, border-width: 3pt, title-background: monash-blue, border-color: monash-blue), title: [
 Analysis
 ], body: [
 + Conducted a paired comparison of features described under the two input types.
@@ -737,7 +579,7 @@ supplement: "Figure",
 height: auto)
 #__layout(
 (kind: "h", width: none, share: none, gutter: 0.5cm, children: (
-(kind: "box", width: none, share: none, style: (padding: 0.8em, border-color: monash-blue, border-radius: 5pt, color: monash-black, font-size: 1em, title-background: monash-blue, border-width: 3pt, background: white, title-color: white, title-font-size: 1.3em, title-padding: 0.5em, align: top + left, title-weight: "bold"), title: none, body: [
+(kind: "box", width: none, share: none, style: (background: white, padding: 0.8em, title-padding: 0.5em, color: monash-black, title-weight: "bold", align: top + left, title-font-size: 1.3em, border-radius: 5pt, title-color: white, font-size: 1em, border-width: 3pt, title-background: monash-blue, border-color: monash-blue), title: none, body: [
 The mixed-effects model indicates that the LLM detects polynomial patterns more effectively when given both the residual plot and lineup plots. For both input types, detection improves as visual signal strength increases.
 
 #block[
@@ -745,7 +587,7 @@ The mixed-effects model indicates that the LLM detects polynomial patterns more 
 
 ]
 ]),
-(kind: "box", width: none, share: none, style: (padding: 0.8em, border-color: monash-blue, border-radius: 5pt, color: monash-black, font-size: 1em, title-background: monash-blue, border-width: 3pt, background: white, title-color: white, title-font-size: 1.3em, title-padding: 0.5em, align: top + left, title-weight: "bold"), title: [
+(kind: "box", width: none, share: none, style: (background: white, padding: 0.8em, title-padding: 0.5em, color: monash-black, title-weight: "bold", align: top + left, title-font-size: 1.3em, border-radius: 5pt, title-color: white, font-size: 1em, border-width: 3pt, title-background: monash-blue, border-color: monash-blue), title: [
 Discussion
 ], body: [
 - The results suggest that null plots provide a comparative context for detecting polynomial patterns.
@@ -759,7 +601,7 @@ Discussion
 
 ]
 ]),
-(kind: "box", width: none, share: none, style: (padding: 0.8em, border-color: monash-blue, border-radius: 5pt, color: monash-black, font-size: 1em, title-background: monash-blue, border-width: 3pt, background: white, title-color: white, title-font-size: 1.3em, title-padding: 0.5em, align: top + left, title-weight: "bold"), title: [
+(kind: "box", width: none, share: none, style: (background: white, padding: 0.8em, title-padding: 0.5em, color: monash-black, title-weight: "bold", align: top + left, title-font-size: 1.3em, border-radius: 5pt, title-color: white, font-size: 1em, border-width: 3pt, title-background: monash-blue, border-color: monash-blue), title: [
 Future Directions
 ], body: [
 - Provide multiple null plots and statistical explanations to help LLMs compare data plots with random patterns.
