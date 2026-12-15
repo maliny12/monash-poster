@@ -98,7 +98,7 @@
   items
 }
 
-// Poster
+// Poster --------------------------------------------------------
 #let monash-poster(
   title: none, 
   kicker:none,
@@ -139,11 +139,51 @@
         },
         {
           if contact != none { lbl[Contact]; linebreak(); contact; linebreak() }
-          if cricos != none { text(fill: grey1, cricos) }
         },
       )
     },
   )
+
+  // Spacing and font
+  set text(font: font-body, size: px(38), fill: black, lang: "en", region: "au")
+  set par(leading: 0.72em, spacing: 0.9em, justify: false) // space between lines
+  set block(spacing: px(30))
+
+  // Headings 
+  show heading.where(level: 1): set text(font: font-head, weight: "black", size: px(84), fill: monash-blue)
+  show heading.where(level: 1): it => block(above: 0pt, below: px(30), upper(it.body))
+  show heading.where(level: 2): set text(font: font-head, weight: "bold", size: px(34), fill: monash-blue, tracking: 0.04em)
+  show heading.where(level: 2): it => block(above: px(36), below: px(12), upper(it.body))
+
+  // Lists 
+  set list(
+    marker: move(dy: -0.12em, square(size: px(18), fill: monash-blue)),
+    indent: 0pt,
+    body-indent: px(24),
+    spacing: px(28),
+  )
+  set enum(indent: 0pt, body-indent: px(20), spacing: px(24))
+
+  //Tables and figures
+  set table(
+    stroke: (x, y) => (bottom: if y == 0 { px(4) + black } else { px(2) + grey2 }),
+    inset: (x: px(14), y: px(18)),
+    align: (x, y) => if x == 0 { left } else { right },
+  )
+  show table: set text(size: px(34))
+  show table.cell.where(y: 0): set text(font: font-head, weight: "bold", size: px(30))
+  show figure: set block(breakable: false)
+  show figure.caption: it => align(left, text(size: px(28), fill: grey1)[
+    #text(fill: black, weight: "bold")[#it.supplement #context it.counter.display(it.numbering).]
+    #it.body
+  ])
+
+
+
+
+
+
+
 }
 
 
