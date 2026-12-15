@@ -58,6 +58,7 @@
   let in-card = false
   let parts = ()
   let h1 = false
+
   for c in children {
     // Start a new card when it is a heading with the right level or colbreak
     let is-section = c.func() == heading and c.depth == level
@@ -70,7 +71,7 @@
         // keep only non-space items and added as plain items
         items.push((kind: "plain", content: pre.join()))
       } 
-      pre = ()
+      pre = () //reset the collectors
       parts = ()
       in-card = false
       if is-section {
@@ -80,14 +81,18 @@
       } else {
         items.push((kind: "break"))
       }
-    } else if in-card {
       parts.push(c)
     } else {
       pre.push(c)
     }
   }
-
-  
+  // end of the card when new section comes along
+  if in-card {
+    items.push((kind: "card", content: parts.join(), highlight: h1))
+  } else if pre.filter(x => not is-blank(x)).len() > 0 {
+    items.push((kind: "plain", content: pre.join()))
+  }
+  items
 }
 
 
