@@ -12,7 +12,7 @@
 #let font-head = ("Helvetica Neue Condensed", "Roboto Condensed", "Arial Narrow", "Roboto", "Arial")
 #let font-body = ("Helvetica Neue", "Roboto", "Arial")
 
-// Card + Shadow 
+// Card + Shadow ------------------------------------------------
 #let px(n) = n * 0.75pt
 #let shadow-offset = px(24)
 
@@ -32,6 +32,7 @@
   stroke: if highlight {none} else {px(5) + monash-blue}, 
   fill: if highlight {monash-blue} else { white },
   inset: px(60),
+
   if highlight {
     set text(fill: white, font: font-head, weight: "bold", size: px(58))
     set par(leading: 0.3em)
@@ -42,7 +43,46 @@
   } else {
     body
     },
+
   ),
 )
+
+// Split content into cards ----------------------------------------
+#let space-func = [].func() // check for linebreaks  and whitespaces
+#let is-blank(c) = c.func() == space-func or c.func() == parbreak or c.func() == linebreak
+
+#let section(body, level:1) {
+  let children = if body.has("children) {body.children} else { (body,) }
+  let items = ()
+  let pre = ()
+  let in-card = false
+  let parts = ()
+  let h1 = false
+  for c in children {
+    // Start a new card when it is a heading with the right level or colbreak
+    let is-section = c.func() == heading and c.depth == level
+
+    if is-section or c.func() == colbreak {
+      if in-card {
+        // append items to the card currently being built
+        items.push((kind: "card", content: parts.join(), highlight: h1))
+      } else if pre.filter(x => not is-blank(x)).len() > 0 {
+        // keep only non-space items and added as plain items
+        items.push((kind: "plain", content: pre.join()))
+      } 
+      pre = ()
+      parts = ()
+      in-card = false
+      if is-section {
+        in-card = true
+        parts = (c,)
+        h1 = c.has("label") and str(c.label).starts-with("highlight")
+      } else {
+        items.push((kind: "break"))
+      }
+    }
+  }
+}
+
 
  
