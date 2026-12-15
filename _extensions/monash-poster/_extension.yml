@@ -9,14 +9,14 @@ contributes:
       poter-landscape: false
       poster-header: blue
       font-size: 28pt
-      poster-gutter: 1.2cm
+      poster-gutter: 0.5cm
       layout-direction: by-column
       box-defaults:
         background: white
         color: monash-black
         border-width: 3pt
         border-color: monash-blue
-        border-radius: 0pt
+        border-radius: 5pt
         padding: 0.8em
         title-background: monash-blue
         title-color: white

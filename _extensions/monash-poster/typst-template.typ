@@ -11,6 +11,24 @@
 //   - https://github.com/typst/templates
 
 
+// Colour palette 
+#let monash-blue   = rgb("#1969AA")
+#let monash-orange = rgb("#C14b14")
+#let dark-grey     = rgb("#646464")
+#let light-grey    = rgb("#e7e7e7")
+#let monash-grey-3 = rgb("#E6E6E6") 
+#let monash-black  = rgb("#000000") 
+#let monash-blueberry = rgb("#121256")
+
+
+// Slide geometry (16:9)
+#let slide-width   = 5.4cm
+#let slide-height  = 14.29cm
+#let margin-x      = 1.0cm
+#let margin-top    = 1.0cm
+#let margin-bottom = 0.1cm 
+#let title-bar-h   = 1.7cm
+
 #let article(
   title: none,
   subtitle: none,
