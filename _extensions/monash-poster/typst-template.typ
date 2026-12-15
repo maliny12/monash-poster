@@ -109,8 +109,6 @@
   header-height: px(807),
   feature-image: none,
   feature-height: px(1050),
-  feature-left:none,
-  feature-right: none,
   feature-badge: none,
   feature-caption: none,
   references: (),
@@ -229,7 +227,7 @@
             grid(
               columns: (1fr, 1fr),
               column-gutter: px(80),
-              [#lbl[Authors] \ #names]
+              [#lbl[Authors] \ #names],
               if affs.len() > 0 { [#lbl[Affiliations] \ #aff-line] },
             )
           }
@@ -248,6 +246,29 @@
       ))
      },
     ))
+
+    // Feature image 
+    if feature-image != none {
+      shadowed(block(
+        width: 100%, // full width
+        height: feature-height,
+        stroke: px(5) + monash-blue,
+        clip: true,
+        {
+          place(top + left, image(feature-image, width: 100%, height: 100%, fit: "cover"))
+
+          if feature-caption != none {
+            place(bottom + left, block(
+              width: 100%,
+              fill: monash-black,
+              inset: (x: px(40), y: px(18)),
+              text(size: px(28), fill: white, feature-caption),
+            ))
+          }
+        },
+      ))
+      v(gap)
+    }
 
 
 
