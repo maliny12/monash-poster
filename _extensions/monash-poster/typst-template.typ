@@ -270,12 +270,20 @@
       v(gap)
     }
 
-
-
-
-
-
-
+    // Columns body
+    columns(cols, gutter: gap, {
+      for it in sectionize(doc, level: section-level) {
+        if it.kind == "break" {
+          colbreak()
+        } else if it.kind == "plain" {
+          it.content
+          v(gap)
+        } else {
+          card(it.content, highlight: it.highlight)
+          v(gap,weak: true)
+        }
+      }
+    })
 }
 
 
