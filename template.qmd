@@ -1,6 +1,6 @@
 ---
 title: "Conference Poster Sample"
-kicker: "Department of Econometrics and Business Statistics · Conference Name 2027"
+kicker: "Department of Econometrics and Business Statistics · Conference 2027"
 author:
   - name: "Maliny Po"
     affiliations: 

@@ -51,6 +51,24 @@
   ),
 )
 
+#let soft-box(body) = block(
+  width: 100%,
+  fill: monash-blue.lighten(88%),
+  inset: px(30),
+  above: px(30),
+  below: px(30),
+  body,
+)
+
+#let highlight-box(body) = block(
+  width: 100%,
+  fill: monash-blue,
+  inset: px(30),
+  above: px(30),
+  below: px(30),
+  { set text(fill: white); body },
+)
+
 // Split content into cards ----------------------------------------
 #let space-func = [ ].func() // check for linebreaks  and whitespaces
 #let is-blank(c) = c.func() == space-func or c.func() == parbreak or c.func() == linebreak
