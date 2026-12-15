@@ -222,7 +222,7 @@
 #let font-head = ("Helvetica Neue Condensed", "Roboto Condensed", "Arial Narrow", "Roboto", "Arial")
 #let font-body = ("Helvetica Neue", "Roboto", "Arial")
 
-// Card + Shadow 
+// Card + Shadow ------------------------------------------------
 #let px(n) = n * 0.75pt
 #let shadow-offset = px(24)
 
@@ -242,6 +242,7 @@
   stroke: if highlight {none} else {px(5) + monash-blue}, 
   fill: if highlight {monash-blue} else { white },
   inset: px(60),
+
   if highlight {
     set text(fill: white, font: font-head, weight: "bold", size: px(58))
     set par(leading: 0.3em)
@@ -252,10 +253,59 @@
   } else {
     body
     },
+
   ),
 )
 
- 
+// Split content into cards ----------------------------------------
+#let space-func = [].func() // check for linebreaks  and whitespaces
+#let is-blank(c) = c.func() == space-func or c.func() == parbreak or c.func() == linebreak
+
+#let sectionize(body, level: 1) = {
+  let children = if body.has("children") { body.children } else { (body,) }
+  let items = ()
+  let pre = ()
+  let in-card = false
+  let parts = ()  
+  let h1 = false
+
+  for c in children {
+    // Start a new card when it is a heading with the right level or colbreak
+    let is-section = c.func() == heading and c.depth == level
+
+    if is-section or c.func() == colbreak {
+      if in-card {
+        // append items to the card currently being built
+        items.push((kind: "card", content: parts.join(), highlight: h1))
+      } else if pre.filter(x => not is-blank(x)).len() > 0 {
+        // keep only non-space items and added as plain items
+        items.push((kind: "plain", content: pre.join()))
+      } 
+      pre = () //reset the collectors
+      parts = ()
+      in-card = false
+      if is-section {
+        in-card = true
+        parts = (c,)
+        h1 = c.has("label") and str(c.label).starts-with("highlight")
+      } else {
+        items.push((kind: "break"))
+      }
+      parts.push(c)
+    } else {
+      pre.push(c)
+    }
+  }
+  // end of the card when new section comes along
+  if in-card {
+    items.push((kind: "card", content: parts.join(), highlight: h1))
+  } else if pre.filter(x => not is-blank(x)).len() > 0 {
+    items.push((kind: "plain", content: pre.join()))
+  }
+  items
+}
+
+
 #set text(font: ("Arial", "Liberation Sans"))
 #let brand-color = (:)
 #let brand-color-background = (:)
@@ -384,7 +434,7 @@
 })
 #__layout(
 (kind: "h", width: none, share: none, gutter: 0.5cm, children: (
-(kind: "box", width: 100%, share: none, style: (font-size: 1em, background: white, align: top + left, title-padding: 0.5em, border-color: monash-blue, border-width: 0pt, color: monash-black, title-color: white, padding: 0.8em, title-background: monash-blue, title-weight: "bold", border-radius: 5pt, title-font-size: 1.3em), title: none, body: [
+(kind: "box", width: 100%, share: none, style: (title-background: monash-blue, color: monash-black, font-size: 1em, title-font-size: 1.3em, border-color: monash-blue, border-width: 0pt, title-weight: "bold", background: white, border-radius: 5pt, align: top + left, padding: 0.8em, title-color: white, title-padding: 0.5em), title: none, body: [
 #box(image("images/residual.png"))
 
 ]),
@@ -392,7 +442,7 @@
 height: auto)
 #__layout(
 (kind: "h", width: none, share: none, gutter: 0.5cm, children: (
-(kind: "box", width: none, share: none, style: (font-size: 1em, background: white, align: top + left, title-padding: 0.5em, border-color: monash-blue, border-width: 3pt, color: monash-black, title-color: white, padding: 0.8em, title-background: monash-blue, title-weight: "bold", border-radius: 5pt, title-font-size: 1.3em), title: [
+(kind: "box", width: none, share: none, style: (title-background: monash-blue, color: monash-black, font-size: 1em, title-font-size: 1.3em, border-color: monash-blue, border-width: 3pt, title-weight: "bold", background: white, border-radius: 5pt, align: top + left, padding: 0.8em, title-color: white, title-padding: 0.5em), title: [
 Data
 ], body: [
 #figure([
@@ -410,7 +460,7 @@ supplement: "Figure",
 The residual plots vary in the distribution of the predictor ($x$) and the shape of the polynomial pattern. Each plot is assigned an effect size, estimated as $sqrt(n) / sigma$, which measures the visibility of the pattern.
 
 ]),
-(kind: "box", width: none, share: none, style: (font-size: 1em, background: white, align: top + left, title-padding: 0.5em, border-color: monash-blue, border-width: 3pt, color: monash-black, title-color: white, padding: 0.8em, title-background: monash-blue, title-weight: "bold", border-radius: 5pt, title-font-size: 1.3em), title: [
+(kind: "box", width: none, share: none, style: (title-background: monash-blue, color: monash-black, font-size: 1em, title-font-size: 1.3em, border-color: monash-blue, border-width: 3pt, title-weight: "bold", background: white, border-radius: 5pt, align: top + left, padding: 0.8em, title-color: white, title-padding: 0.5em), title: [
 Methods
 ], body: [
 #figure([
@@ -432,7 +482,7 @@ Each residual plot was given to the LLM in two forms: (v1) the residual plot alo
 height: auto)
 #__layout(
 (kind: "h", width: none, share: none, gutter: 0.5cm, children: (
-(kind: "box", width: none, share: none, style: (font-size: 1em, background: white, align: top + left, title-padding: 0.5em, border-color: monash-blue, border-width: 3pt, color: monash-black, title-color: white, padding: 0.8em, title-background: monash-blue, title-weight: "bold", border-radius: 5pt, title-font-size: 1.3em), title: [
+(kind: "box", width: none, share: none, style: (title-background: monash-blue, color: monash-black, font-size: 1em, title-font-size: 1.3em, border-color: monash-blue, border-width: 3pt, title-weight: "bold", background: white, border-radius: 5pt, align: top + left, padding: 0.8em, title-color: white, title-padding: 0.5em), title: [
 Analysis
 ], body: [
 + Conducted a paired comparison of features described under the two input types.
@@ -478,7 +528,7 @@ supplement: "Figure",
 height: auto)
 #__layout(
 (kind: "h", width: none, share: none, gutter: 0.5cm, children: (
-(kind: "box", width: none, share: none, style: (font-size: 1em, background: white, align: top + left, title-padding: 0.5em, border-color: monash-blue, border-width: 3pt, color: monash-black, title-color: white, padding: 0.8em, title-background: monash-blue, title-weight: "bold", border-radius: 5pt, title-font-size: 1.3em), title: none, body: [
+(kind: "box", width: none, share: none, style: (title-background: monash-blue, color: monash-black, font-size: 1em, title-font-size: 1.3em, border-color: monash-blue, border-width: 3pt, title-weight: "bold", background: white, border-radius: 5pt, align: top + left, padding: 0.8em, title-color: white, title-padding: 0.5em), title: none, body: [
 The mixed-effects model indicates that the LLM detects polynomial patterns more effectively when given both the residual plot and lineup plots. For both input types, detection improves as visual signal strength increases.
 
 #block[
@@ -486,7 +536,7 @@ The mixed-effects model indicates that the LLM detects polynomial patterns more 
 
 ]
 ]),
-(kind: "box", width: none, share: none, style: (font-size: 1em, background: white, align: top + left, title-padding: 0.5em, border-color: monash-blue, border-width: 3pt, color: monash-black, title-color: white, padding: 0.8em, title-background: monash-blue, title-weight: "bold", border-radius: 5pt, title-font-size: 1.3em), title: [
+(kind: "box", width: none, share: none, style: (title-background: monash-blue, color: monash-black, font-size: 1em, title-font-size: 1.3em, border-color: monash-blue, border-width: 3pt, title-weight: "bold", background: white, border-radius: 5pt, align: top + left, padding: 0.8em, title-color: white, title-padding: 0.5em), title: [
 Discussion
 ], body: [
 - The results suggest that null plots provide a comparative context for detecting polynomial patterns.
@@ -500,7 +550,7 @@ Discussion
 
 ]
 ]),
-(kind: "box", width: none, share: none, style: (font-size: 1em, background: white, align: top + left, title-padding: 0.5em, border-color: monash-blue, border-width: 3pt, color: monash-black, title-color: white, padding: 0.8em, title-background: monash-blue, title-weight: "bold", border-radius: 5pt, title-font-size: 1.3em), title: [
+(kind: "box", width: none, share: none, style: (title-background: monash-blue, color: monash-black, font-size: 1em, title-font-size: 1.3em, border-color: monash-blue, border-width: 3pt, title-weight: "bold", background: white, border-radius: 5pt, align: top + left, padding: 0.8em, title-color: white, title-padding: 0.5em), title: [
 Future Directions
 ], body: [
 - Provide multiple null plots and statistical explanations to help LLMs compare data plots with random patterns.

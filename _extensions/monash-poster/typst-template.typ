@@ -51,12 +51,12 @@
 #let space-func = [].func() // check for linebreaks  and whitespaces
 #let is-blank(c) = c.func() == space-func or c.func() == parbreak or c.func() == linebreak
 
-#let section(body, level:1) {
-  let children = if body.has("children) {body.children} else { (body,) }
+#let sectionize(body, level: 1) = {
+  let children = if body.has("children") { body.children } else { (body,) }
   let items = ()
   let pre = ()
   let in-card = false
-  let parts = ()
+  let parts = ()  
   let h1 = false
 
   for c in children {
@@ -96,4 +96,3 @@
 }
 
 
- 
