@@ -15,7 +15,7 @@ function Div(el)
 end
 
 -- Layout for customisable rows and columns 
-local function raws(s) return pandoc.RawBlock("typst", s) end
+local function raw(s) return pandoc.RawBlock("typst", s) end
 
 local function typst_width(v) -- return px(xx) or xx%
   v = v:match("^%s*(.-)%s*$") -- filter out whitespace
