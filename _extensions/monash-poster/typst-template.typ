@@ -347,6 +347,33 @@
       rows.push(cur)
       rows = rows.filter(r => r.len() > 0)
 
+      // each card starts a new row unless defiend as .stack
+      let to-columns(row) = {
+        let use-breaks = rows.any(it => it.kind == "break")
+        let out = ()
+        let col = ()
+        for it in row {
+          if it.kind == "break" {
+            if col.len() > 0 { 
+              out.push(col)
+            }
+            col = ()
+          } else if use-breaks or col.len() == 0 or it.stack {
+            // if colbreak was used, a new column will start
+            col.push(it)
+          } else {
+            out.push(col)
+            col = (it, )
+          }
+        }
+        if col.len() > 0 {out.push(col)}
+        out
+      }
+
+      
+
+      
+
     }
 
 
