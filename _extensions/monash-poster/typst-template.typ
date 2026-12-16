@@ -14,6 +14,22 @@
 #let font-head = ("Helvetica Neue Condensed", "Roboto Condensed", "Arial Narrow", "Roboto", "Arial")
 #let font-body = ("Helvetica Neue", "Roboto", "Arial")
 
+// Icon
+#let icon-svgs = (
+  mail: "<rect x='2.5' y='5' width='19' height='14' rx='2'/><polyline points='3,7 12,13 21,7'/>",
+  globe: "<circle cx='12' cy='12' r='9.5'/><ellipse cx='12' cy='12' rx='4' ry='9.5'/><line x1='2.5' y1='12' x2='21.5' y2='12'/>",
+  lightbulb: "<path d='M8.5 15.5 C6.5 14 5.5 12 5.5 10 A6.5 6.5 0 0 1 18.5 10 C18.5 12 17.5 14 15.5 15.5 V17.5 H8.5 Z'/><line x1='9.5' y1='21' x2='14.5' y2='21'/>",
+  info: "<circle cx='12' cy='12' r='9.5'/><line x1='12' y1='11' x2='12' y2='17'/><line x1='12' y1='7.5' x2='12' y2='7.6'/>",
+  alert: "<path d='M12 3 L22 20 H2 Z'/><line x1='12' y1='9.5' x2='12' y2='14'/><line x1='12' y1='17' x2='12' y2='17.1'/>",
+)
+
+#let icon(name, fill: monash-blue, size: 1em) = {
+  let shapes = icon-svgs.at(name, default: none)
+  if shapes == none { return }
+  let svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='" + fill.to-hex() + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>" + shapes + "</svg>"
+  box(baseline: 0.15em, image(bytes(svg), format: "svg", height: size))
+}
+
 // Card + Shadow ------------------------------------------------
 #let px(n) = n * 0.75pt
 #let gap = px(50)
@@ -56,23 +72,28 @@
   ),
 )
 
-#let soft-box(body) = block(
+#let boxed(body, fill: white, ink: black, icon-name: none) = block(
   width: 100%,
-  fill: monash-blue.lighten(88%),
+  fill: fill,
   inset: px(30),
   above: px(30),
   below: px(30),
-  body,
+  {
+    set text(fill: ink)
+    if icon-name == none { body } else {
+      grid(
+        columns: (auto, 1fr),
+        column-gutter: px(24),
+        move(dy: -(1.4em - 0.7em) / 2, icon(icon-name, fill: ink, size: 1.4em)),
+        body,
+      )
+    }
+  },
 )
 
-#let highlight-box(body) = block(
-  width: 100%,
-  fill: monash-blue,
-  inset: px(30),
-  above: px(30),
-  below: px(30),
-  { set text(fill: white); body },
-)
+
+#let soft-box(icon: none, body) = boxed(body, fill: monash-blue.lighten(88%), ink: black, icon-name: icon)
+#let highlight-box(icon: none, body) = boxed(body, fill: monash-blue, ink: white, icon-name: icon)
 
 // Split content into cards ----------------------------------------
 #let space-func = [ ].func() // check for linebreaks  and whitespaces
@@ -185,7 +206,16 @@
           references.enumerate().map(((i, r)) => [#(i + 1). #r]).join(h(1.5em))
         },
         {
-          if contact != none { lbl[Contact]; linebreak(); contact; linebreak() }
+          if contact != none {
+            lbl[Contact]
+            linebreak()
+            let lines = if type(contact) == array { contact } else { ((icon: "mail", text: contact),) }
+            for c in lines {
+              if c.icon != "" and c.icon != none { icon(c.icon, fill: monash-blue, size: 1.1em); h(0.4em) }
+              c.text
+              linebreak()
+            }
+          }
         },
       )
     },

@@ -20,8 +20,11 @@ poster-font-size: 28pt
 poster-references:
   - "XYZ authors, (Year). Title. *Journal*, 000-000"
   - "ABC authors, (Year). Title. *Journal*, 000-000"
-contact: 
-  -  "xyz@monash.edu"
+contact:
+  - icon: mail
+    text: "xyz@monash.edu"
+  - icon: globe
+    text: "github.com/numbats"
 format: monash-poster-typst
 ---
 
@@ -96,7 +99,7 @@ Null plots help the LLM assess polynomial signal strength but do not prevent it 
 
 - Features were extracted using an n-gram dictionary, which may fail to capture paraphrases or complex negations.
 
-::: {.soft-box}
+::: {.soft-box icon="lightbulb"}
 **Take-home message.** Further work is needed to improve LLMs’ ability to automatically describe plot structures.
 
 :::
