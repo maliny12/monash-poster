@@ -20,7 +20,7 @@
 #let shadow-offset = px(24)
 #let bottom-margin = px(300)
 
-#let shadowed(body, shadow: monash-blueberry, height: auto) = layout(size => {
+#let shadowed(body, shadow: monash-grey-1, height: auto) = layout(size => {
   let w = size.width - shadow-offset
   let b = block(width: w, height: if height == auto { auto } else { height - shadow-offset }, body)
   let m = measure(b)
