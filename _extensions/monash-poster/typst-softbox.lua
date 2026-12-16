@@ -1,3 +1,5 @@
+
+-- Soft-box
 local boxes = { "soft-box", "highlight-box" }
 
 function Div(el)
@@ -10,4 +12,15 @@ function Div(el)
       return out
     end
   end
+end
+
+-- Layout for customisable rows and columns
+local function raws(s) return pandoc.RawBlock("typst", s) end
+
+local function typst_width(v) -- return px(xx) or xx%
+  v = v:match("^%s*(.-)%s*$") -- filter out whitespace
+  if v:match("^[%d%.]+%%$") then return v end
+  local n = v:match("^([%d%.]+)px$") or v:match("^([%d%.]+)$")
+  if n then return "px(" .. n .. ")" end
+  return nil
 end
