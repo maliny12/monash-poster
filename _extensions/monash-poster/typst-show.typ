@@ -46,6 +46,9 @@ $endif$
 $if(card-gap)$
   card-gap: $card-gap$,
 $endif$
+$if(card-radius)$
+  card-radius: $card-radius$,
+$endif$
 $if(poster-font-size)$
   font-size: $poster-font-size$,
 $endif$

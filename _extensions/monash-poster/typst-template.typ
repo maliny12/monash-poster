@@ -20,21 +20,23 @@
 #let shadow-offset = px(24)
 #let bottom-margin = px(300)
 
-#let shadowed(body, shadow: monash-grey-1, height: auto) = layout(size => {
+#let shadowed(body, shadow: monash-grey-1, height: auto, radius: 0pt) = layout(size => {
   let w = size.width - shadow-offset
   let b = block(width: w, height: if height == auto { auto } else { height - shadow-offset }, body)
   let m = measure(b)
   block(width: size.width, height: m.height + shadow-offset, above: 0pt, below: 0pt, breakable: false, {
     // draw two rects, the shadow is moved 24px to the right and down
     place(top + left, dx: shadow-offset, dy: shadow-offset,
-      rect(width: m.width, height: m.height, fill: shadow))
+      rect(width: m.width, height: m.height, fill: shadow, radius: radius))
     place(top + left, b)
   })
 })
 
-#let card(body, highlight: false, height: auto) = shadowed(
+#let card(body, highlight: false, height: auto, radius: 0pt) = shadowed(
   height: height,
+  radius: radius,
   block( width : 100%,
+  radius: radius,
   height: if height == auto { auto } else { 100% },
   stroke: if highlight {none} else {px(5) + monash-blue}, 
   fill: if highlight {monash-blue} else { white },
@@ -159,6 +161,7 @@
   card-gap: auto,
   section-level: 1,
   font-size: px(38),
+  card-radius: 20, 
   doc,
 ) = {
   set page(
@@ -294,9 +297,12 @@
      },
     ))
 
+    let radius = if type(card-radius) in (int, float) { px(card-radius) } else { card-radius }
+
     // Feature image 
     if feature-image != none {
-      shadowed(block(
+      shadowed(radius:radius, block(
+        radius: radius, 
         width: 100%, // full width
         height: feature-height,
         stroke: px(5) + monash-blue,
@@ -319,13 +325,14 @@
 
     let gap = if card-gap == auto { gap } else if type(card-gap) in (int, float) { px(card-gap) } else { card-gap }
 
+
     // Columns body
     // split content into sections for the cards
     let items = sectionize(doc, level: section-level)
     // if it's plain text with no heading: returns the content as is
     let draw(it, height: auto) = if it.kind == "plain" {it.content} else {
       // else, draw a card around it
-      card(it.content, highlight: it.highlight, height: height)
+      card(it.content, highlight: it.highlight, height: height, radius: radius)
     }
 
     let structured = items.any(it => it.kind in ("row", "break") or it.at("stack", default: false) or it.at("width", default: auto) != auto)
