@@ -347,7 +347,7 @@
       rows.push(cur)
       rows = rows.filter(r => r.len() > 0)
 
-      // each card starts a new row unless defiend as .stack
+      // each card starts a new column unless defiend as .stack
       let to-columns(row) = {
         let use-breaks = rows.any(it => it.kind == "break")
         let out = ()
@@ -370,7 +370,64 @@
         out
       }
 
-      
+      // works out how wide each column should be
+      let widths(columns-of-rows, total) = {
+        let n = columns-of-rows.len()
+        let avail = total - gap * (n -1)
+        let ws = columns-of-rows.map(c => {
+          let given = c.map(it => it.width).filter(w => w != auto)
+          if given.len() > 0 { given.first()} else {auto}
+        })
+
+        let size(w) = if type(w) == ratio { avail * (w / 100%)} else {
+          w.to-absolute()
+        }
+        let taken = ws.filter(w => w != auto).map(size).sum(default: 0pt)
+        let free = ws.filter(w => w == auto).len()
+        let each = if free > 0 { 
+          calc.max(avail - taken, 0pt) / free
+        } else { 0pt }
+
+        ws.map(w => if w == auto { each } else { size(w) })
+      }
+
+      // Based on the width, draw the column
+      let draw-column(col, w, h) = {
+        let firsts = col.slice(0, col.len() - 1)
+        let used = firsts.map(it => height-of(it, w)).sum(default: 0pt) + gap * firsts.len()
+        let last-h = calc.max(height-of(col.last(), w), h - used)
+        block(width: w, stack(spacing: gap, ..firsts.map(draw), draw(col.last(), height: last-h)))
+      }
+
+      context {
+        let top = here().position().y
+        let space = page.height - bottom-margin - top
+        // put everything tgt
+        layout(size => {
+          let plan = rows.map(r => {
+            let cs = to-columns(r)
+            let ws = widths(cs, size.width)
+            let h = range(cs.len()).map(i => column-height(cs.at(i), ws.at(i))).fold(0pt, calc.max)
+            (cs: cs, ws: ws, h: h)
+          })
+          // find how much space is left at the top and bottom 
+          let above = plan.slice(0, plan.len() - 1).map(r => r.h).sum(default: 0pt) + gap * (plan.len() - 1)
+          let last = plan.len() - 1
+          plan.at(last).h = calc.max(plan.at(last).h, space - above)
+
+          grid(
+            columns: (100%,),
+            row-gutter: gap,
+            ..plan.map(r => grid(
+              columns: r.ws,
+              column-gutter: gap,
+              ..range(r.cs.len()).map(i => draw-column(r.cs.at(i), r.ws.at(i), r.h)),
+            )),
+          )
+        })
+      }
+
+
 
       
 
