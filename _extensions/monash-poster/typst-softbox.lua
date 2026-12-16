@@ -50,4 +50,8 @@ function Header(el)
   return out
 end
 
-
+-- function to convert '----' to #metadata((poster: "row"))
+function HorizontalRule(el)
+  if not quarto.doc.is_format("typst") then. return nill end
+  return raw('#metadata((poster: "row"))')
+end
