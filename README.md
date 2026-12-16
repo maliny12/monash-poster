@@ -67,7 +67,7 @@ You can customised the poster by specifying the following opions in the YAML.
 
 ## Cards
 
-Every level 1 header starts a new card. Each card holds every content until the the next level 1 card, or a row break (---) or column break (colbreak()). 
+Every level 1 header starts a new card. Each card holds every content until the the next level 1 card, or a row break (---) or column break (colbreak()). Content before the first heading, or between row break and the next heading will be displayed without a card. 
 
 ### Highlight Cards
 
@@ -77,5 +77,33 @@ You can create a highlight card by providing an ID that starts with `highlight`.
 # Main findings {#highlight-findings}
 ```
 [![](images/highlight-card.jpg)](https://github.com/maliny12/monash-poster/blob/main/template.pdf)
+
+### Soft-box
+
+You can also highlight specific content within a card using a soft-box. This will add a light blue background to the content but does not create a new card for it. 
+
+```
+::: {.soft-box icon="lightbulb"}
+**Take-home message.** Further work is needed to improve LLMs’ ability to automatically describe plot structures.
+:::
+```
+
+## Layout
+
+This poster extension has two layout modes. 
+
+### Default: Flowing Columns
+
+If you use none of the layout controls below, the documents will be split based on the specified number of column and cards will flow in order like a newspaper columns. You can view this layout in [template.qmd](https://github.com/maliny12/monash-poster/blob/main/template.qmd). 
+
+### Custom: Rows and Columns
+
+ 
+| Control | Markdown | Effect |
+| --- | --- | --- |
+| Row break | `---` on its own line | Starts a new row. Each row is laid out on its own. |
+| Stack | `# Heading {.stack}` | Puts this card under the previous card, in the same column. |
+| Width | `# Heading {width="40%"}` | Sets the width of the card's column. |
+| Column break | a raw `#colbreak()` (below) | Starts a new column. |
 
 
