@@ -11,7 +11,7 @@ author:
   - name: "Dianne Cook"
     affiliations: 
     - name: "Monash University"
-poster-logo: monash-logo-white.png
+poster-logo: monash-m.png
 banner: angular-layers-blue-banner.jpg
 feature:
   height: 530pt

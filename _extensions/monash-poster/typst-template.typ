@@ -268,7 +268,11 @@
         place(top + left, image(banner, width: 100%, height: 100%, fit: "cover"))
       }
 
-      pad(x: px(150), top: px(120), bottom: px(100), grid(
+      if logo != none {
+        place(top + right, dx: -px(100), image(logo, height: 100%))
+      }
+
+      pad(x: px(150), top: px(120), bottom: px(90), grid(
         columns: (1fr, px(640)),
         column-gutter: px(80),
         {
@@ -309,23 +313,20 @@
               column-gutter: px(80),
               [#lbl[Authors] \ #names],
               if affs.len() > 0 { [#lbl[Affiliations] \ #aff-line] },
-            )
-          }
-        },
-
-        align(right + top, if logo != none {
-          image(logo, height: px(220), fit: "contain")
-        } else {
-          rect( 
+            )                     
+          }                      
+        },                        
+        if logo == none {
+          align(right + top, rect(
             width: px(640), height: px(220),
             fill: white.transparentize(88%),
             stroke: (paint: heritage-blue, thickness: px(3), dash: "dashed"),
             align(center + horizon, text(size: px(32), fill: white)[Monash logo (reverse)]),
-          )
-        }), 
-      ))
-     },
-    ))
+          ))
+        },
+      ))                          
+     },                           
+    ))   
 
     let radius = if type(card-radius) in (int, float) { px(card-radius) } else { card-radius }
 
