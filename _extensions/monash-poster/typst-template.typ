@@ -148,7 +148,7 @@
   authors: (),
   logo:none,
   banner:none,
-  header-height: px(807),
+  header-height: px(700),
   feature-image: none,
   feature-height: px(1050),
   feature-badge: none,
@@ -156,6 +156,7 @@
   references: (),
   contact: none,
   cols: 3,
+  
   section-level: 1,
   font-size: px(38),
   doc,
