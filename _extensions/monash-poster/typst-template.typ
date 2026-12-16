@@ -156,7 +156,7 @@
   references: (),
   contact: none,
   cols: 3,
-  
+  card-gap: auto,
   section-level: 1,
   font-size: px(38),
   doc,
@@ -316,6 +316,8 @@
       ))
       v(gap)
     }
+
+    let gap = if card-gap == auto { gap } else if type(card-gap) in (int, float) { px(card-gap) } else { card-gap }
 
     // Columns body
     // split content into sections for the cards

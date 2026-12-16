@@ -43,6 +43,9 @@ $endif$
  $if(poster-columns)$
   cols: $poster-columns$,
 $endif$
+$if(card-gap)$
+  card-gap: $card-gap$,
+$endif$
 $if(poster-font-size)$
   font-size: $poster-font-size$,
 $endif$
