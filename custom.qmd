@@ -20,8 +20,11 @@ poster-font-size: 24pt
 poster-references:
   - "XYZ authors, (Year). Title. *Journal*, 000-000"
   - "ABC authors, (Year). Title. *Journal*, 000-000"
-contact: 
-  -  "xyz@monash.edu"
+contact:
+  - icon: mail
+    text: "xyz@monash.edu"
+  - icon: globe
+    text: "github.com/numbats"
 format: monash-poster-typst
 ---
 
