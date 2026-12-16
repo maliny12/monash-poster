@@ -97,7 +97,6 @@ This poster extension has two layout modes.
 If you use none of the layout controls below, the documents will be split based on the specified number of column and cards will flow in order like a newspaper columns. You can view this layout in [template.qmd](https://github.com/maliny12/monash-poster/blob/main/template.qmd). 
 
 ### Custom: Rows and Columns
-
  
 | Control | Markdown | Effect |
 | --- | --- | --- |
@@ -107,3 +106,31 @@ If you use none of the layout controls below, the documents will be split based 
 | Column break | a raw `#colbreak()` (below) | Starts a new column. |
 
 
+```
+# Background
+...
+
+# Aims {.stack}
+...
+
+# Methods {width="40%"}
+...
+
+```{=typst}
+#colbreak()
+```
+
+# Study site
+...
+
+---
+
+# Results {#highlight-results width="60%"}
+...
+
+# Conclusions
+...
+
+```
+
+You can view this layout in [custom.qmd](https://github.com/maliny12/monash-poster/blob/main/custom.qmd). 
