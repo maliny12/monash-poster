@@ -114,28 +114,28 @@ Example:
 
 ````markdown
 # Background
-...
+
 
 # Aims {.stack}
-...
+
 
 # Methods {width="40%"}
-...
+
 
 ```{=typst}
 #colbreak()
 ```
 
 # Study site
-...
+
 
 ---
 
 # Results {#highlight-results width="60%"}
-...
+
 
 # Conclusions
-...
+
 ````
 
 You can view an example of this layout in [custom.qmd](https://github.com/maliny12/monash-poster/blob/main/custom.qmd).
