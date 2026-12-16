@@ -42,4 +42,40 @@ What we did.
 quarto render poster.qmd
 ```
 
+## Poster Options
+
+You can customised the poster by specifying the following opions in the YAML.
+
+| Option | Default | What it does |
+| --- | --- | --- |
+| `title` | none | Poster title |
+| `kicker` | none | Small line above the title reserved for faculty and conference name |
+| `authors` | none | List of authors, each with `name` and an optional `affiliations` list. Affiliations are numbered in order of first appearance and shown as superscripts. |
+| `logo` | none | Image at the right of the header set to full header height. |
+| `banner` | none | Background image for the header. |
+| `header-height` | `700px` | Height of the blue header band. |
+| `feature-image` | none | Full-width image under the header, in a framed card with a shadow. |
+| `feature-height` | `1050px` | Height of the feature image card. |
+| `feature-caption` | none | Text on a black strip along the bottom of the feature image. |
+| `references` | none | List of references, numbered in the footer's left column. |
+| `contact` | none | List of references `icon` / `text` pairs for personal contact. |
+| `cols` | `3` | Number of columns in the default flowing layout. |
+| `card-gap` | `50px` | Gap between cards, columns and rows. A number is read as px. |
+| `section-level` | `1` | Heading level that starts a new card. |
+| `font-size` | `38px` | Body text size. |
+| `card-radius` | `20` | Corner radius of cards and the feature image. A number is read as px. |
+
+## Cards
+
+Every level 1 header starts a new card. Each card holds every content until the the next level 1 card, or a row break (---) or column break (colbreak()). 
+
+### Highlight Cards
+
+You can create a highlight card by providing an ID that starts with `highlight`. The card turns solid blue with white bold text to grab reader's attention.
+
+```
+# Main findings {#highlight-findings}
+```
+[![](images/highlight-card.jpg)](https://github.com/maliny12/monash-poster/blob/main/template.pdf)
+
 

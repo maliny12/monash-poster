@@ -174,7 +174,6 @@
   header-height: px(700),
   feature-image: none,
   feature-height: px(1050),
-  feature-badge: none,
   feature-caption: none,
   references: (),
   contact: none,

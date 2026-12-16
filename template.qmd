@@ -47,10 +47,6 @@ which measures the visibility of the pattern.
 
 Each residual plot was given to the LLM in two forms: (v1) the residual plot alone and (v2) the residual plot embedded in a lineup of null plots. We used **plotnarrate** to generate alt-text for each input. We analysed two-word n-grams to identify common phrases and built a feature dictionary to extract nine features, their stated strength, and negations where applicable.
 
-```{=typst}
-#colbreak()
-```
-
 # Analysis
 
 1. Conducted a paired comparison of features described under the two input types.
@@ -84,9 +80,6 @@ With residual plots alone, the LLM identifies polynomial patterns only at strong
 
 The mixed-effects model indicates that the LLM detects polynomial patterns more effectively when given both the residual plot and lineup plots. For both input types, detection improves as visual signal strength increases.
 
-```{=typst}
-#colbreak()
-```
 
 # Main finding {#highlight-main}
 Null plots help the LLM assess polynomial signal strength but do not prevent it from describing patterns that are not present.
@@ -109,3 +102,4 @@ Null plots help the LLM assess polynomial signal strength but do not prevent it 
 - Provide multiple null plots and statistical explanations to help LLMs compare data plots with random patterns.
 - Replace the feature dictionary with a text classifier to improve feature extraction.
 - Expand the training dataset to include a wider variety of residual plots and other plot types.
+- Explore computer vision model trained on residual plots to detect patterns and feed the input to LLM.
