@@ -20,9 +20,9 @@
 #let shadow-offset = px(24)
 #let bottom-margin = px(300)
 
-#let shadowed(body, shadow: monash-blueberry) = layout(size => {
+#let shadowed(body, shadow: monash-blueberry, height: auto) = layout(size => {
   let w = size.width - shadow-offset
-  let b = block(width: w, body)
+  let b = block(width: w, height: if height == auto { auto } else { height - shadow-offset }, body)
   let m = measure(b)
   block(width: size.width, height: m.height + shadow-offset, above: 0pt, below: 0pt, breakable: false, {
     // draw two rects, the shadow is moved 24px to the right and down
@@ -32,8 +32,10 @@
   })
 })
 
-#let card(body, highlight: false) = shadowed(
+#let card(body, highlight: false, height: auto) = shadowed(
+  height: height,
   block( width : 100%,
+  height: if height == auto { auto } else { 100% },
   stroke: if highlight {none} else {px(5) + monash-blue}, 
   fill: if highlight {monash-blue} else { white },
   inset: px(60),
