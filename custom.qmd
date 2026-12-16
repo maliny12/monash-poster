@@ -96,7 +96,7 @@ The mixed-effects model indicates that the LLM detects polynomial patterns more 
 
 - Features were extracted using an n-gram dictionary, which may fail to capture paraphrases or complex negations.
 
-::: {.soft-box}
+::: {.soft-box icon="lightbulb"}
 **Take-home message.** Further work is needed to improve LLMs’ ability to automatically describe plot structures.
 
 :::

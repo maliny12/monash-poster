@@ -61,7 +61,7 @@
   if highlight {
     set text(fill: white, font: font-head, weight: "bold", size: px(58))
     set par(leading: 0.3em)
-    set list(marker: move(dy: -0.12em, square(size: px(18), fill: white)))
+    set list(marker: move(dy: 0.24em, square(size: 0.4em, fill: white)))
     show heading.where(level: 1): set text(fill: white, size: px(34), weight: "bold", tracking: 0.04em)
     show heading: set text(fill: white)
     body     
@@ -235,7 +235,7 @@
 
   // Lists 
   set list(
-    marker: move(dy: -0.12em, square(size: px(18), fill: monash-blue)),
+    marker: move(dy: 0.24em, square(size: 0.4em, fill: monash-blue)),
     indent: 0pt,
     body-indent: px(24),
     spacing: px(28),
