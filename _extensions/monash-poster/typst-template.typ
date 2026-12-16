@@ -18,6 +18,7 @@
 #let px(n) = n * 0.75pt
 #let gap = px(50)
 #let shadow-offset = px(24)
+#let bottom-margin = px(300)
 
 #let shadowed(body, shadow: monash-blueberry) = layout(size => {
   let w = size.width - shadow-offset
@@ -75,7 +76,7 @@
 
 // Handle markers from lua filters
 // e.g poster: 'row' | 'stack' | 'width' | 'value' ..
-#let marker(c) = if c.func(c) == metadata and type(c.value) == dictionary and "poster" in c.value { c.value } else {none}
+#let marker(c) = if c.func() == metadata and type(c.value) == dictionary and "poster" in c.value { c.value } else {none}
 
 #let sectionize(body, level: 1) = {
   let children = if body.has("children") { body.children } else { (body,) }
@@ -90,15 +91,14 @@
   let next-width = auto
   let next-stack = false
 
-  let m = marker(c)
-  if m != none and m.poster == "width" { next-width = m.value; continue }
-  if m != none and m.poster == "stack" { next-stack = true; continue }
-  let is-row = m != none and m.poster == "row"
-
-
   for c in children {
     // Start a new card when it is a heading with the right level or colbreak
+    let m = marker(c)
+    if m != none and m.poster == "width" { next-width = m.value; continue }
+    if m != none and m.poster == "stack" { next-stack = true; continue }
+    let is-row = m != none and m.poster == "row"
     let is-section = c.func() == heading and c.depth == level
+
     if is-section or is-row or c.func() == colbreak {
       if in-card {
         // append items to the card currently being built
@@ -132,9 +132,9 @@
   }
   // end of the card when new section comes along
   if in-card {
-    items.push((kind: "card", content: parts.join(), highlight: h1))
+    items.push((kind: "card", content: parts.join(), highlight: h1, width: card-width, stack: card-stack))
   } else if pre.filter(x => not is-blank(x)).len() > 0 {
-    items.push((kind: "plain", content: pre.join()))
+    items.push((kind: "plain", content: pre.join(), width: auto, stack: true))
   }
   items
 }
@@ -162,7 +162,7 @@
     paper: "a0",
     columns: 1,
     fill: monash-grey-3,
-    margin: (x: px(150), top: px(150), bottom: px(300)),
+    margin: (x: px(150), top: px(150), bottom: bottom-margin),
     footer-descent: px(110),
     footer: {
       set text(size: px(28), fill: black)
@@ -338,7 +338,7 @@
       let rows = ()
       let cur = ()
       for it in items {
-        if it.kin = "row" {
+        if it.kind == "row" {
           rows.push(cur); cur = ()
         } else {
           cur.push(it)
@@ -349,7 +349,7 @@
 
       // each card starts a new column unless defiend as .stack
       let to-columns(row) = {
-        let use-breaks = rows.any(it => it.kind == "break")
+        let use-breaks = row.any(it => it.kind == "break")
         let out = ()
         let col = ()
         for it in row {
@@ -390,6 +390,9 @@
 
         ws.map(w => if w == auto { each } else { size(w) })
       }
+
+      let height-of(it, w) = measure(block(width: w, draw(it))).height
+      let column-height(col, w) = col.map(it => height-of(it, w)).sum(default: 0pt) + gap * (col.len() - 1)
 
       // Based on the width, draw the column
       let draw-column(col, w, h) = {
