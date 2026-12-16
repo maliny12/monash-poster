@@ -73,6 +73,10 @@
 #let space-func = [ ].func() // check for linebreaks  and whitespaces
 #let is-blank(c) = c.func() == space-func or c.func() == parbreak or c.func() == linebreak
 
+// Handle markers from lua filters
+// e.g poster: 'row' | 'stack' | 'width' | 'value' ..
+#let marker(c) = if c.func(c) == metadata and type(c.value) == dictionary and "poster" in c.value { c.value } else {none}
+
 #let sectionize(body, level: 1) = {
   let children = if body.has("children") { body.children } else { (body,) }
   let items = ()
@@ -80,18 +84,28 @@
   let in-card = false
   let parts = ()  
   let h1 = false
+  // for the lua filter
+  let card-width = auto
+  let card-stack = false
+  let next-width = auto
+  let next-stack = false
+
+  let m = marker(c)
+  if m != none and m.poster == "width" { next-width = m.value; continue }
+  if m != none and m.poster == "stack" { next-stack = true; continue }
+  let is-row = m != none and m.poster == "row"
+
 
   for c in children {
     // Start a new card when it is a heading with the right level or colbreak
     let is-section = c.func() == heading and c.depth == level
-
-    if is-section or c.func() == colbreak {
+    if is-section or is-row or c.func() == colbreak {
       if in-card {
         // append items to the card currently being built
-        items.push((kind: "card", content: parts.join(), highlight: h1))
+        items.push((kind: "card", content: parts.join(), highlight: h1,    width: card-width, stack: card-stack))
       } else if pre.filter(x => not is-blank(x)).len() > 0 {
         // keep only non-space items and added as plain items
-        items.push((kind: "plain", content: pre.join()))
+        items.push((kind: "plain", content: pre.join(), width: auto, stack: true))
       } 
       pre = () //reset the collectors
       parts = ()
@@ -100,6 +114,12 @@
         in-card = true
         parts = (c,)
         h1 = c.has("label") and str(c.label).starts-with("highlight")
+        card-width = next-width
+        card-stack = next-stack
+        next-width = auto
+        next-stack = false
+      } else if is-row {
+        items.push((kind: "row",))
       } else {
         items.push((kind: "break",))
       }
