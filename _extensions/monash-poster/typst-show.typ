@@ -38,7 +38,15 @@ $if(poster-references)$
   references: ($for(poster-references)$[$poster-references$],$endfor$),
 $endif$
 $if(contact)$
-  contact: [$contact$],
+  contact: (
+$for(contact)$
+$if(it.text)$
+    (icon: "$it.icon$", text: [$it.text$]),
+$else$
+    (icon: "mail", text: [$it$]),
+$endif$
+$endfor$
+  ),
 $endif$
  $if(poster-columns)$
   cols: $poster-columns$,
