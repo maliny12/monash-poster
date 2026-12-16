@@ -1,15 +1,10 @@
-# Monash-poster Format
+# Monash Poster for Quarto Document
 
-## Installing
+This extension renders a Quarto documen into an A0, Monash-branded poster using Typst and Lua. It features a white M monash logo, feature image and cards (generated from level 1 heading) as a visual seperation for content. 
 
-_TODO_: Replace the `<github-organization>` with your GitHub organization.
+## Quick Start
 
-```bash
-quarto use template <github-organization>/monash-poster
-```
 
-This will install the format extension and create an example qmd file
-that you can use as a starting place for your document.
 
 ## Using
 
