@@ -229,9 +229,9 @@
   // Headings 
   show heading.where(level: 1): set text(font: font-head, weight: "black", size: px(84), fill: monash-blue)
   show heading: set par(leading: 0.15em)
-  show heading.where(level: 1): it => block(above: 0pt, below: px(30), upper(it.body))
+  show heading.where(level: 1): it => block(above: 0pt, below: px(60), upper(it.body))
   show heading.where(level: 2): set text(font: font-head, weight: "bold", size: px(34), fill: monash-blue, tracking: 0.04em)
-  show heading.where(level: 2): it => block(above: px(36), below: px(12), upper(it.body))
+  show heading.where(level: 2): it => block(above: px(36), below: px(24), upper(it.body))
 
   // Lists 
   set list(

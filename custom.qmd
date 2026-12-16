@@ -16,7 +16,8 @@ banner: angular-layers-blue-banner.jpg
 feature:
   height: 530pt
   image: images/residual.png 
-poster-font-size: 24pt
+poster-font-size: 23pt
+card-gap: 40pt
 poster-references:
   - "XYZ authors, (Year). Title. *Journal*, 000-000"
   - "ABC authors, (Year). Title. *Journal*, 000-000"
@@ -36,7 +37,7 @@ The residual plots vary in the distribution of the predictor ($x$) and the shape
 
 # Methods
 
-![Different features extracted from the alt-text](images/features.png){width="60%"}
+![Different features extracted from the alt-text](images/features.png){width="50%"}
 
 Each residual plot was given to the LLM in two forms: (v1) the residual plot alone and (v2) the residual plot embedded in a lineup of null plots. We used **plotnarrate** to generate alt-text for each input. We analysed two-word n-grams to identify common phrases and built a feature dictionary to extract nine features, their stated strength, and negations where applicable.
 
@@ -88,7 +89,7 @@ The mixed-effects model indicates that the LLM detects polynomial patterns more 
 
  ---
 
-# Discussion{width='60%'}
+# Discussion{width='62%'}
 
 - The results suggest that null plots provide a comparative context for detecting polynomial patterns.
 
