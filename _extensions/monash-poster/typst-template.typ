@@ -315,19 +315,46 @@
     }
 
     // Columns body
-    columns(cols, gutter: gap, {
-      for it in sectionize(doc, level: section-level) {
-        if it.kind == "break" {
-          colbreak()
-        } else if it.kind == "plain" {
-          it.content
-          v(gap)
-        } else {
-          card(it.content, highlight: it.highlight)
-          v(gap,weak: true)
+    // split content into sections for the cards
+    let items = sectionize(doc, level: section-level)
+    // if it's plain text with no heading: returns the content as is
+    let draw(it, height: auto) = if it.kind == "plain" {it.content} else {
+      // else, draw a card around it
+      card(it.content, highlight: it.highlight, height: height)
+    }
+
+    let structured = items.any(it => it.kind in ("row", "break") or it.at("stack", default: false) or it.at("width", default: auto) != auto)
+    
+    if not structured {
+      columns(cols, gutter: gap, {
+        // default layout: content flow downward and column predefined
+        for it in items {
+          draw(it)
+          v(gap, weak: true)
         }
+      })
+    } else {
+      // rows splited based on ---
+      let rows = ()
+      let cur = ()
+      for it in items {
+        if it.kin = "row" {
+          rows.push(cur); cur = ()
+        } else {
+          cur.push(it)
+        }  
       }
-    })
+      rows.push(cur)
+      rows = rows.filter(r => r.len() > 0)
+
+    }
+
+
+
+
+
+
+
 }
 
 
