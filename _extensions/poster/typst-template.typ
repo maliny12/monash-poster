@@ -269,7 +269,7 @@
       }
 
       if logo != none {
-        place(top + right, dx: -px(100), image(logo, height: 100%))
+        place(top + right, dx: -px(160), image(logo, height: 100%))
       }
 
       context { 
