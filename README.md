@@ -2,7 +2,7 @@
 
 This extension renders a Quarto document as an A0, Monash-branded poster using Typst and Lua. It features a white Monash M logo, a feature image, and cards (generated from level 1 headings) to visually separate content.
 
-[![](images/snapshot.png)](https://github.com/maliny12/monash-poster/blob/main/template.pdf)
+[![](images/snapshot.png)](https://github.com/maliny12/monash-poster/blob/main/template.pdf){width="60%"}
 
 ## Quick Start
 
