@@ -105,14 +105,14 @@ Example:
 # Aims {.stack}
 ...
 
-# Methods {width="40%"}
+# Data 
 ...
 
 ```{=typst}
 #colbreak()
 ```
 
-# Study site
+# Method
 ...
 
 ---
@@ -122,6 +122,7 @@ Example:
 
 # Conclusions
 ...
+
 ````
 ![](images/preview.png)
 
