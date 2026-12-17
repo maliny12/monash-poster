@@ -178,6 +178,7 @@
   references: (),
   contact: none,
   cols: 3,
+  title-size: px(120),
   card-gap: auto,
   section-level: 1,
   font-size: px(38),
@@ -289,9 +290,10 @@
             }
 
             if title != none {
+              let size = if type(title-size) in (int, float) { px(title-size) } else { title-size }
               block(below: px(30), {
                 set par(leading: 0.12em)
-                text(font: font-head, weight: "black", size: px(120), upper(title))
+                text(font: font-head, weight: "black", size: size, upper(title))
               })
             }
 

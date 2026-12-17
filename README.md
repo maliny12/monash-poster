@@ -40,6 +40,7 @@ You can customise the poster by specifying the following options in the YAML hea
 | Option | Default | Description |
 | --- | --- | --- |
 | `title` | none | Poster title. |
+| `title-size` | `120px` | Define title size. |
 | `kicker` | none | Small line above the title, reserved for the faculty or conference name. |
 | `authors` | none | List of authors, each with a `name` and an optional `affiliations` list. Affiliations are numbered in order of first appearance and displayed as superscripts. |
 | `logo` | none | Image displayed on the right side of the header, scaled to the full header height. |

@@ -13,6 +13,7 @@ author:
     - name: "Monash University"
 poster-logo: monash-m.png
 banner: angular-layers-blue-banner.jpg
+title-size: 140pt
 feature:
   height: 530pt
   image: images/residual.png 

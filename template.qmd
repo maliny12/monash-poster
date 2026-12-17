@@ -1,10 +1,10 @@
 ---
-title: "A really really really long title that no one should keep but keep anyway"
+title: "Conference Poster Sample"
 kicker: "Department of Econometrics and Business Statistics · Numbat Hackathon 2026"
 author:
   - name: "Maliny Po"
     affiliations: 
-    - name: " University"
+    - name: "Monash University"
   - name: "Elio Campitelli"
     affiliations:
     - name:  "Monash University"
@@ -13,6 +13,7 @@ author:
     - name: "Monash University"
 poster-logo: monash-m.png
 banner: angular-layers-blue-banner.jpg
+title-size: 140pt
 feature:
   height: 530pt
   image: images/residual.png 

@@ -19,6 +19,9 @@ $endif$
 $if(poster-logo)$
   logo: "$poster-logo$",
 $endif$
+$if(title-size)$
+  title-size: $title-size$,
+$endif$
 $if(banner)$
   banner: "$banner$",
 $endif$
