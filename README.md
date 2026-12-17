@@ -19,6 +19,7 @@ authors:
     affiliations: ["Department of Econometrics and Business Statistics, Monash University"]
   - name: John Citizen
     affiliations: ["Department of Econometrics and Business Statistics, Monash University", "CSIRO"]
+banner: angular-layers-blue-banner.jpg
 logo: monash-m.png
 contact: jane.doe@monash.edu
 ---
