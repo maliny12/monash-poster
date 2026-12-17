@@ -123,6 +123,7 @@ Example:
 # Conclusions
 ...
 ````
+![](images/preview.png)
 
 You can view an example of this layout in [custom.qmd](https://github.com/maliny12/monash-poster/blob/main/custom.qmd).
 
