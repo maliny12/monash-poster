@@ -2,13 +2,13 @@
 title: "Conference Poster Sample"
 kicker: "Department of Econometrics and Business Statistics · Numbat Hackathon 2026"
 author:
-  - name: "Maliny Po"
+  - name: "Jane Doe"
     affiliations: 
     - name: "Monash University"
-  - name: "Elio Campitelli"
+  - name: "John Citizen"
     affiliations:
     - name:  "Monash University"
-  - name: "Dianne Cook"
+  - name: "Jack Barlow"
     affiliations: 
     - name: "Monash University"
 poster-logo: monash-m.png
