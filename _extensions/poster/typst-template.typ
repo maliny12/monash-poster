@@ -271,60 +271,72 @@
         place(top + right, dx: -px(100), image(logo, height: 100%))
       }
 
-      pad(x: px(150), top: px(120), bottom: px(90), grid(
-        columns: (1fr, px(640)),
-        column-gutter: px(80),
-        {
-          set text(fill: white)
-          // faculty
-          if kicker != none {
-            text(font: font-head, weight: "bold", size: px(40), tracking: 0.04em, fill: heritage-blue, upper(kicker))
-            v(px(30))
-          }
+      context { 
+        // room for title: logo width + 100px inset + 80px gap - 150px content margin
+        let logo-room = if logo != none {
+            measure(image(logo, height: header-height)).width + px(100) + px(80) - px(150)
+          } else { 0pt }
 
-          if title != none {
-            block(below: px(30), {
-              set par(leading: 0.12em)
-              text(font: font-head, weight: "black", size: px(164), upper(title))
-            })
-          }
-
-          if authors.len() > 0{
-            let affs = ()
-            for a in authors {
-              for f in a.at("affiliations", default:  ()){
-                if f not in affs {affs.push(f)}
-              }
+        pad(x: px(150), top: px(120), bottom: px(90), grid(
+          columns: (1fr, calc.max(logo-room, 0pt)),
+          column-gutter: px(80),
+          {
+            set text(fill: white)
+            // faculty
+            if kicker != none {
+              text(font: font-head, weight: "bold", size: px(40), tracking: 0.04em, fill: heritage-blue, upper(kicker))
+              v(px(30))
             }
-            // List authors and their corresponding affiliations 
-            let names = authors.map(a => {
-              let idx = a.at("affiliations", default: ()).map(f => str(affs.position(x => x == f) + 1))
-              [#a.name#if idx.len() > 0 { super(idx.join(",")) }]
-            }).join(", ")
 
-            let aff-line = affs.enumerate().map(((i, f)) => [#super(str(i + 1))#f]).join(h(1em))
-            let lbl(t) = text(font: font-head, weight: "bold", size: px(36), tracking: 0.04em, fill: heritage-blue, upper(t))
+            if title != none {
+              block(below: px(30), {
+                set par(leading: 0.12em)
+                text(font: font-head, weight: "black", size: px(120), upper(title))
+              })
+            }
 
-            set text(size: px(40))
-            set par(leading: 0.5em)
-            grid(
-              columns: (1fr, 1fr),
-              column-gutter: px(80),
-              [#lbl[Authors] \ #names],
-              if affs.len() > 0 { [#lbl[Affiliations] \ #aff-line] },
-            )                     
-          }                      
-        },                        
-        if logo == none {
-          align(right + top, rect(
-            width: px(640), height: px(220),
-            fill: white.transparentize(88%),
-            stroke: (paint: heritage-blue, thickness: px(3), dash: "dashed"),
-            align(center + horizon, text(size: px(32), fill: white)[Monash logo (reverse)]),
-          ))
-        },
-      ))                          
-     },                           
+            if authors.len() > 0{
+              let affs = ()
+              for a in authors {
+                for f in a.at("affiliations", default:  ()){
+                  if f not in affs {affs.push(f)}
+                }
+              }
+              // List authors and their corresponding affiliations 
+              let numbered = affs.len() > 1
+              let names = authors.map(a => {
+                let idx = a.at("affiliations", default: ()).map(f => str(affs.position(x => x == f) + 1))
+                [#a.name#if numbered and idx.len() > 0 { super(typographic: false, size: 0.8em, idx.join(",")) }]
+              }).join(", ")
+
+              let aff-line = if numbered {
+                affs.enumerate().map(((i, f)) => [#super(typographic: false, size: 0.8em, str(i + 1))#f]).join(h(1em))
+              } else {
+                affs.first()
+              }
+
+              let lbl(t) = text(font: font-head, weight: "bold", size: px(36), tracking: 0.04em, fill: heritage-blue, upper(t))
+
+              set text(size: px(40))
+              set par(leading: 0.5em)
+              grid(
+                columns: (1fr, 1fr),
+                column-gutter: px(80),
+                [#lbl[Authors] \ #names],
+                if affs.len() > 0 { [#lbl[Affiliations] \ #aff-line] },
+              )                     
+            }                      
+          },                        
+          if logo == none {
+            align(right + top, rect(
+              width: px(640), height: px(220),
+              fill: white.transparentize(88%),
+              stroke: (paint: heritage-blue, thickness: px(3), dash: "dashed"),
+              align(center + horizon, text(size: px(32), fill: white)[Monash logo (reverse)]),
+            ))
+          },
+        ))                          
+      }}                           
     ))   
 
     let radius = if type(card-radius) in (int, float) { px(card-radius) } else { card-radius }
