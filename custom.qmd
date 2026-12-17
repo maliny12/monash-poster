@@ -26,7 +26,7 @@ contact:
     text: "xyz@monash.edu"
   - icon: globe
     text: "github.com/numbats"
-format: monash-poster-typst
+format: poster-typst
 ---
 
 # Data

@@ -1,4 +1,4 @@
-#show: doc => monash-poster(
+#show: doc => poster(
 $if(title)$
   title: [$title$],
 $endif$

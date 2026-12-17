@@ -165,7 +165,7 @@
 }
 
 // Poster --------------------------------------------------------
-#let monash-poster(
+#let poster(
   title: none, 
   kicker:none,
   authors: (),

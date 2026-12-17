@@ -7,13 +7,13 @@ This extension renders a Quarto document as an A0, Monash-branded poster using T
 ## Quick Start
 
 1. Place the extension folder in your project's `_extensions/` directory.
-2. Create your poster using a QMD file and set the format to `monash-poster-typst`.
+2. Create your poster using a QMD file and set the format to `poster-typst`.
 
 ```yaml
 ---
 title: "A very important research"
 kicker: "Department of Econometrics and Business Statistics · Numbat Hackathon 2026"
-format: monash-poster-typst
+format: poster-typst
 authors:
   - name: Jane Doe
     affiliations: ["Department of Econometrics and Business Statistics, Monash University"]
@@ -22,20 +22,6 @@ authors:
 logo: monash-m.png
 contact: jane.doe@monash.edu
 ---
-```
-
-```markdown
-# Background
-
-Why the question matters.
-
-# Methods
-
-What we did.
-
-# Key findings {#highlight-findings}
-
-- The one result people should remember
 ```
 
 3. Render the poster:
@@ -114,28 +100,29 @@ Example:
 
 ````markdown
 # Background
-
+...
 
 # Aims {.stack}
-
+...
 
 # Methods {width="40%"}
-
+...
 
 ```{=typst}
 #colbreak()
 ```
 
 # Study site
-
+...
 
 ---
 
 # Results {#highlight-results width="60%"}
-
+...
 
 # Conclusions
-
+...
 ````
 
 You can view an example of this layout in [custom.qmd](https://github.com/maliny12/monash-poster/blob/main/custom.qmd).
+

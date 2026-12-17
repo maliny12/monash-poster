@@ -1,5 +1,5 @@
-title: Monash Poster Template
-author: Maliny Po
+title: Monash Poster 
+author: Maliny Po, Elio Campitelli
 version: 1.0.0
 quarto-required: ">=1.4.0"
 contributes:
@@ -9,4 +9,4 @@ contributes:
         - typst-template.typ
         - typst-show.typ
       filters:
-      - typst-softbox.lua
+      - typst-softbox-layout.lua
